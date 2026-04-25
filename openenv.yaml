@@ -1,0 +1,23 @@
+spec_version: 1
+name: siem_triage_env
+type: space
+runtime: fastapi
+app: server.app:app
+port: 7860
+
+description: "SOC Alert Triage RL Environment with partial observability — trains LLM agents to investigate and classify security alerts"
+ 
+client:
+  class_name: SIEMTriageEnv
+  module: siem_triage_env.client
+ 
+action:
+  class_name: SIEMTriageEnvAction
+  module: siem_triage_env.models
+ 
+observation:
+  class_name: SIEMTriageEnvObservation
+  module: siem_triage_env.models
+ 
+default_image: openenv-siem_triage:latest
+spec_version: 1

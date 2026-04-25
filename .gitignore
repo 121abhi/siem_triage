@@ -1,0 +1,48 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CICIDS2017 dataset (too large for git)
+*.csv
+
+# Training outputs (generated in Colab)
+siem_triage_grpo_output/
+siem_triage_trained_lora/
+*.pt
+*.bin
+*.safetensors
+
+# Logs
+outputs/logs/
+outputs/evals/
+*.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Docker
+*.tar

@@ -1,0 +1,4226 @@
+[
+  {
+    "alert_id": "5064dc9c",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.39",
+    "destination_ip": "203.0.113.18",
+    "timestamp": "2024-07-04T19:43:58",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T19:43:58] PROXY: SRC=192.168.1.39 DST=203.0.113.18:443 SNI=archive.ubuntu.com BEACON_INTERVAL=60s CONNECTIONS=25 USER_AGENT=Canonical-Update-Agent/1.0",
+    "related_logs": [
+      "[2024-07-04T19:43:58] DNS: Query archive.ubuntu.com -> 203.0.113.18 (CLEAN \u2014 whitelisted vendor domain)",
+      "[2024-07-04T19:43:58] PROXY: 192.168.1.39 -> archive.ubuntu.com:443 HTTPS \u2014 regular interval connections (update check)",
+      "[2024-07-04T19:43:58] SCCM: apt-get scheduled for 192.168.1.39 \u2014 patch Tuesday deployment"
+    ],
+    "asset_info": {
+      "hostname": "workstation-059",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "low",
+      "managed": true,
+      "update_policy": "Auto"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "owner": "Canonical",
+      "domain_category": "Software Updates",
+      "country": "US"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "update",
+      "software",
+      "canonical",
+      "scheduled",
+      "legitimate"
+    ]
+  },
+  {
+    "alert_id": "08f0b753",
+    "alert_type": "Ransomware",
+    "source_ip": "10.0.1.19",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-05T12:17:21",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T12:17:21] EDR: ALERT Ransomware detected on 10.0.1.19 \u2014 4924 files encrypted in 3 min \u2014 Extension: .encrypted \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-05T12:17:21] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 4924 file modifications by process cryptsvc.exe",
+      "[2024-07-05T12:17:21] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-05T12:17:21] SMB: Lateral movement attempt from 10.0.1.19 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-05T12:17:21] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-05T12:17:21] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-01",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "Conti",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-05T12:17:21] EDR: Ransomware IOC hash match \u2014 Conti",
+      "[2024-07-05T12:17:21] AD: Suspicious service account login from 10.0.1.19"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "conti",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  },
+  {
+    "alert_id": "8cbdc9b6",
+    "alert_type": "Ransomware",
+    "source_ip": "10.0.1.39",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-06T20:09:45",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T20:09:45] EDR: ALERT Ransomware detected on 10.0.1.39 \u2014 1026 files encrypted in 8 min \u2014 Extension: .enc \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-06T20:09:45] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 1026 file modifications by process cryptsvc.exe",
+      "[2024-07-06T20:09:45] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-06T20:09:45] SMB: Lateral movement attempt from 10.0.1.39 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-06T20:09:45] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-06T20:09:45] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-02",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "BlackCat/ALPHV",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-06T20:09:45] EDR: Ransomware IOC hash match \u2014 BlackCat/ALPHV",
+      "[2024-07-06T20:09:45] AD: Suspicious service account login from 10.0.1.39"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "blackcat",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  },
+  {
+    "alert_id": "74b17c58",
+    "alert_type": "Web Attack",
+    "source_ip": "10.0.1.25",
+    "destination_ip": "172.16.0.10",
+    "timestamp": "2024-07-07T21:15:45",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T21:15:45] WAF: BLOCK SRC=10.0.1.25 DST=172.16.0.10 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-07T21:15:45] WAF: 259 attack attempts from 10.0.1.25 in last hour",
+      "[2024-07-07T21:15:45] IDS: Multiple OWASP signatures triggered from 10.0.1.25",
+      "[2024-07-07T21:15:45] CHANGE_MGMT: CHG82199 \u2014 Authorized pentest by Mandiant \u2014 Window: July 1-7 2024",
+      "[2024-07-07T21:15:45] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "Mandiant"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "mandiant"
+    ]
+  },
+  {
+    "alert_id": "d7acca09",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.77",
+    "destination_ip": "10.0.1.10",
+    "timestamp": "2024-07-07T14:31:01",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T14:31:01] SYSLOG: SRC=203.0.113.77 DST=10.0.1.10 PROTO=TCP DST_PORT=21 FAILED_LOGINS=314 DURATION=284s USER_LIST=root,admin,ubuntu,test SERVICE=FTP",
+    "related_logs": [
+      "[2024-07-07T14:31:01] ftpd: Failed password for root from 203.0.113.77 port 50076",
+      "[2024-07-07T14:31:01] ftpd: Failed password for admin from 203.0.113.77 port 47846",
+      "[2024-07-07T14:31:01] PAM: 314 authentication failures; logname= uid=0 euid=0 tty=ftp",
+      "[2024-07-07T14:31:01] FAIL2BAN: Ban 203.0.113.77 after 314 failures on ftp"
+    ],
+    "asset_info": {
+      "hostname": "bastion-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 92,
+      "known_brute_forcer": true,
+      "country": "VN",
+      "total_reports": 90
+    },
+    "correlated_events": [
+      "[2024-07-07T14:31:01] FIREWALL: Rate limit triggered for 203.0.113.77 on port 21",
+      "[2024-07-07T14:31:01] IDS: FTP brute force signature matched from 203.0.113.77"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "ftp",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "8d4d1798",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.15",
+    "destination_ip": "203.0.113.22",
+    "timestamp": "2024-07-03T16:10:44",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-03T16:10:44] PROXY: SRC=192.168.1.15 DST=203.0.113.22:443 SNI=archive.ubuntu.com BEACON_INTERVAL=60s CONNECTIONS=25 USER_AGENT=Canonical-Update-Agent/1.0",
+    "related_logs": [
+      "[2024-07-03T16:10:44] DNS: Query archive.ubuntu.com -> 203.0.113.22 (CLEAN \u2014 whitelisted vendor domain)",
+      "[2024-07-03T16:10:44] PROXY: 192.168.1.15 -> archive.ubuntu.com:443 HTTPS \u2014 regular interval connections (update check)",
+      "[2024-07-03T16:10:44] SCCM: apt-get scheduled for 192.168.1.15 \u2014 patch Tuesday deployment"
+    ],
+    "asset_info": {
+      "hostname": "workstation-008",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "low",
+      "managed": true,
+      "update_policy": "Auto"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "owner": "Canonical",
+      "domain_category": "Software Updates",
+      "country": "US"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "update",
+      "software",
+      "canonical",
+      "scheduled",
+      "legitimate"
+    ]
+  },
+  {
+    "alert_id": "ceecdeb2",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.23",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-05T23:50:32",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T23:50:32] VPN_GATEWAY: SRC=10.8.0.23 DST=10.0.1.1 FAILED_AUTH=15 DURATION=300s USER=a.patel@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-05T23:50:32] VPN: Certificate for a.patel@company.com expired 2 hours ago",
+      "[2024-07-05T23:50:32] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.23",
+      "[2024-07-05T23:50:32] HELPDESK: Ticket #4579 \u2014 'a.patel VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-05T23:50:32] VPN: a.patel successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-apatel",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "4ffa399f",
+    "alert_type": "Reconnaissance",
+    "source_ip": "203.0.113.49",
+    "destination_ip": "192.168.0.0/16",
+    "timestamp": "2024-07-04T21:12:09",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-04T21:12:09] IDS: SCAN SRC=203.0.113.49 DST=192.168.0.0/16 TYPE=ICMP_SWEEP+SYN_SCAN HOSTS_PROBED=550 DURATION=35s TOOL=masscan",
+    "related_logs": [
+      "[2024-07-04T21:12:09] FIREWALL: ICMP sweep from 203.0.113.49 \u2014 1001 hosts blocked",
+      "[2024-07-04T21:12:09] IDS: SYN scan on subnet 192.168.1.0/24 from 203.0.113.49",
+      "[2024-07-04T21:12:09] NETFLOW: 203.0.113.49 contacted 171 unique IPs in 60s"
+    ],
+    "asset_info": {
+      "hostname": "dmz-fw-01",
+      "os": "Palo Alto PAN-OS 11.1",
+      "role": "Perimeter Firewall",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 44,
+      "first_seen": "30 hours ago",
+      "country": "SG"
+    },
+    "correlated_events": [
+      "[2024-07-04T21:12:09] IDS: Follow-up targeted scan from 203.0.113.49 on port 443 \u2014 20 min later"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1595",
+    "ground_truth_report_keywords": [
+      "reconnaissance",
+      "scanning",
+      "active",
+      "masscan",
+      "T1595"
+    ]
+  },
+  {
+    "alert_id": "117fc5f0",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.70",
+    "destination_ip": "192.168.1.12",
+    "timestamp": "2024-07-04T10:06:42",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T10:06:42] SYSLOG: SRC=203.0.113.70 DST=192.168.1.12 PROTO=TCP DST_PORT=21 FAILED_LOGINS=641 DURATION=168s USER_LIST=root,admin,ubuntu,test SERVICE=FTP",
+    "related_logs": [
+      "[2024-07-04T10:06:42] ftpd: Failed password for root from 203.0.113.70 port 53470",
+      "[2024-07-04T10:06:42] ftpd: Failed password for admin from 203.0.113.70 port 55303",
+      "[2024-07-04T10:06:42] PAM: 641 authentication failures; logname= uid=0 euid=0 tty=ftp",
+      "[2024-07-04T10:06:42] FAIL2BAN: Ban 203.0.113.70 after 641 failures on ftp"
+    ],
+    "asset_info": {
+      "hostname": "gateway-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 86,
+      "known_brute_forcer": true,
+      "country": "NG",
+      "total_reports": 384
+    },
+    "correlated_events": [
+      "[2024-07-04T10:06:42] FIREWALL: Rate limit triggered for 203.0.113.70 on port 21",
+      "[2024-07-04T10:06:42] IDS: FTP brute force signature matched from 203.0.113.70"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "ftp",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "208a27f3",
+    "alert_type": "Privilege Escalation",
+    "source_ip": "10.0.1.21",
+    "destination_ip": "10.0.1.21",
+    "timestamp": "2024-07-05T23:28:15",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T23:28:15] EDR: ALERT Privilege Escalation on 10.0.1.21 \u2014 PrintNightmare \u2014 User 'www-data' escalated to 'root' \u2014 Process: /tmp/.exploit PID=47345",
+    "related_logs": [
+      "[2024-07-05T23:28:15] LINUX_AUDIT: uid=33(www-data) -> uid=0(root) via execve(/tmp/.exploit)",
+      "[2024-07-05T23:28:15] LINUX_AUDIT: Suspicious setuid call from non-privileged process PID=49998",
+      "[2024-07-05T23:28:15] EDR: New root shell spawned from web server process",
+      "[2024-07-05T23:28:15] SYSLOG: sudo: www-data : command not allowed ; TTY=pts/0 ; COMMAND=/bin/bash"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-04",
+      "os": "RHEL 8",
+      "role": "Application Server",
+      "criticality": "high",
+      "running_services": [
+        "apache2",
+        "postgresql"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "cve": "N/A"
+    },
+    "correlated_events": [
+      "[2024-07-05T23:28:15] IDS: Reverse shell detected from 10.0.1.21 to external IP",
+      "[2024-07-05T23:28:15] EDR: Suspicious /etc/shadow read by www-data"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1068",
+    "ground_truth_report_keywords": [
+      "privilege",
+      "escalation",
+      "root",
+      "exploit",
+      "T1068"
+    ]
+  },
+  {
+    "alert_id": "b41cbadc",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.78",
+    "destination_ip": "10.0.1.43",
+    "timestamp": "2024-07-07T15:57:37",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-07T15:57:37] FIREWALL: SRC=203.0.113.78 DST=10.0.1.43 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,5432,8080,8443,9200 COUNT=456 DURATION=18s",
+    "related_logs": [
+      "[2024-07-07T15:57:37] FIREWALL: SRC=203.0.113.78 DST=10.0.1.43 PORT=5432 SYN TIMEOUT",
+      "[2024-07-07T15:57:37] FIREWALL: SRC=203.0.113.78 DST=10.0.1.43 PORT=443 SYN ACK",
+      "[2024-07-07T15:57:37] FIREWALL: SRC=203.0.113.78 DST=10.0.1.43 PORT=80 SYN ACK",
+      "[2024-07-07T15:57:37] FIREWALL: SRC=203.0.113.78 DST=10.0.1.43 PORT=3389 SYN TIMEOUT",
+      "[2024-07-07T15:57:37] IDS: Nmap OS fingerprint detected from 203.0.113.78"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-07",
+      "os": "Debian 12",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 72,
+      "known_scanner": true,
+      "country": "KP",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-07T15:57:37] IDS: Port scan from 203.0.113.78 \u2014 295 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "96623c57",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.35",
+    "destination_ip": "172.16.0.24",
+    "timestamp": "2024-07-05T13:52:50",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T13:52:50] WAF: BLOCK SRC=203.0.113.35 DST=172.16.0.24 URI=/login.php RULE=941100 MSG='XSS Detected' DATA=<script>alert(document.cookie)</script>",
+    "related_logs": [
+      "[2024-07-05T13:52:50] APACHE: POST /login.php 403 from 203.0.113.35 \u2014 blocked by mod_security",
+      "[2024-07-05T13:52:50] WAF: 43 xss attempts from 203.0.113.35 in last 10 min",
+      "[2024-07-05T13:52:50] IDS: OWASP CRS Rule 941100 triggered \u2014 XSS",
+      "[2024-07-05T13:52:50] WAF: GeoIP block recommended for 203.0.113.35 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-01",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "Node.js/Express"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 62,
+      "scanner_tool": "manual",
+      "country": "IR"
+    },
+    "correlated_events": [
+      "[2024-07-05T13:52:50] WAF: Same source attempted SQLi on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "xss",
+      "xss",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "76734d5a",
+    "alert_type": "Botnet C2",
+    "source_ip": "10.0.1.52",
+    "destination_ip": "203.0.113.78",
+    "timestamp": "2024-07-06T14:40:45",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-06T14:40:45] PROXY: SRC=10.0.1.52 DST=203.0.113.78:443 SNI=ts01-b.cloudsink.net BEACON_INTERVAL=60s CONNECTIONS=25 USER_AGENT=CrowdStrike-Update-Agent/1.0",
+    "related_logs": [
+      "[2024-07-06T14:40:45] DNS: Query ts01-b.cloudsink.net -> 203.0.113.78 (CLEAN \u2014 whitelisted vendor domain)",
+      "[2024-07-06T14:40:45] PROXY: 10.0.1.52 -> ts01-b.cloudsink.net:443 HTTPS \u2014 regular interval connections (update check)",
+      "[2024-07-06T14:40:45] SCCM: CrowdStrike Sensor scheduled for 10.0.1.52 \u2014 patch Tuesday deployment"
+    ],
+    "asset_info": {
+      "hostname": "workstation-139",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "low",
+      "managed": true,
+      "update_policy": "Auto"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "owner": "CrowdStrike",
+      "domain_category": "Software Updates",
+      "country": "US"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "update",
+      "software",
+      "crowdstrike",
+      "scheduled",
+      "legitimate"
+    ]
+  },
+  {
+    "alert_id": "7b418f13",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.43",
+    "destination_ip": "10.0.1.15",
+    "timestamp": "2024-07-06T17:07:59",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-06T17:07:59] FIREWALL: SRC=203.0.113.43 DST=10.0.1.15 PROTO=TCP FLAGS=SYN PORTS=22,23,443,3306,3389,5432,8080,27017 COUNT=533 DURATION=26s",
+    "related_logs": [
+      "[2024-07-06T17:07:59] FIREWALL: SRC=203.0.113.43 DST=10.0.1.15 PORT=23 SYN TIMEOUT",
+      "[2024-07-06T17:07:59] FIREWALL: SRC=203.0.113.43 DST=10.0.1.15 PORT=3389 SYN TIMEOUT",
+      "[2024-07-06T17:07:59] FIREWALL: SRC=203.0.113.43 DST=10.0.1.15 PORT=3306 SYN TIMEOUT",
+      "[2024-07-06T17:07:59] FIREWALL: SRC=203.0.113.43 DST=10.0.1.15 PORT=5432 SYN TIMEOUT",
+      "[2024-07-06T17:07:59] IDS: Nmap OS fingerprint detected from 203.0.113.43"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-02",
+      "os": "Ubuntu 22.04",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 97,
+      "known_scanner": true,
+      "country": "RU",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-06T17:07:59] IDS: Port scan from 203.0.113.43 \u2014 294 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "8b7b7b33",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.19",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-07T18:42:31",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T18:42:31] VPN_GATEWAY: SRC=10.8.0.19 DST=10.0.1.1 FAILED_AUTH=29 DURATION=300s USER=j.smith@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-07T18:42:31] VPN: Certificate for j.smith@company.com expired 2 hours ago",
+      "[2024-07-07T18:42:31] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.19",
+      "[2024-07-07T18:42:31] HELPDESK: Ticket #5103 \u2014 'j.smith VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-07T18:42:31] VPN: j.smith successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-jsmith",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "0b81891c",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.38",
+    "destination_ip": "10.0.1.18",
+    "timestamp": "2024-07-05T09:37:35",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T09:37:35] SYSLOG: SRC=203.0.113.38 DST=10.0.1.18 PROTO=TCP DST_PORT=3389 FAILED_LOGINS=435 DURATION=116s USER_LIST=root,admin,ubuntu,test SERVICE=RDP",
+    "related_logs": [
+      "[2024-07-05T09:37:35] rdpd: Failed password for root from 203.0.113.38 port 40235",
+      "[2024-07-05T09:37:35] rdpd: Failed password for admin from 203.0.113.38 port 42326",
+      "[2024-07-05T09:37:35] PAM: 435 authentication failures; logname= uid=0 euid=0 tty=rdp",
+      "[2024-07-05T09:37:35] FAIL2BAN: Ban 203.0.113.38 after 435 failures on rdp"
+    ],
+    "asset_info": {
+      "hostname": "gateway-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 86,
+      "known_brute_forcer": true,
+      "country": "CN",
+      "total_reports": 84
+    },
+    "correlated_events": [
+      "[2024-07-05T09:37:35] FIREWALL: Rate limit triggered for 203.0.113.38 on port 3389",
+      "[2024-07-05T09:37:35] IDS: RDP brute force signature matched from 203.0.113.38"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "rdp",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "23222dc6",
+    "alert_type": "Brute Force",
+    "source_ip": "192.168.1.36",
+    "destination_ip": "192.168.1.55",
+    "timestamp": "2024-07-07T23:18:28",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T23:18:28] SYSLOG: SRC=192.168.1.36 DST=192.168.1.55 PROTO=TCP DST_PORT=443 FAILED_LOGINS=12 DURATION=120s USER=j.smith@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-07T23:18:28] AAD: Failed login j.smith@company.com from 192.168.1.36 (wrong password) x10",
+      "[2024-07-07T23:18:28] AAD: Password reset requested by j.smith@company.com",
+      "[2024-07-07T23:18:28] HELPDESK: Ticket #4622 \u2014 'j.smith locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-07T23:18:28] AAD: Successful login j.smith@company.com from 192.168.1.36 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "ACT Fibernet",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "89945d50",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.66",
+    "destination_ip": "172.16.0.16",
+    "timestamp": "2024-07-07T16:50:57",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T16:50:57] WAF: BLOCK SRC=203.0.113.66 DST=172.16.0.16 URI=/login.php RULE=941100 MSG='XSS Detected' DATA=<script>alert(document.cookie)</script>",
+    "related_logs": [
+      "[2024-07-07T16:50:57] APACHE: POST /login.php 403 from 203.0.113.66 \u2014 blocked by mod_security",
+      "[2024-07-07T16:50:57] WAF: 25 xss attempts from 203.0.113.66 in last 10 min",
+      "[2024-07-07T16:50:57] IDS: OWASP CRS Rule 941100 triggered \u2014 XSS",
+      "[2024-07-07T16:50:57] WAF: GeoIP block recommended for 203.0.113.66 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-03",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "Node.js/Express"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 71,
+      "scanner_tool": "sqlmap",
+      "country": "CN"
+    },
+    "correlated_events": [
+      "[2024-07-07T16:50:57] WAF: Same source attempted LFI on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "xss",
+      "xss",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "66d72f7c",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.25",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-05T14:35:48",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T14:35:48] VPN_GATEWAY: SRC=10.8.0.25 DST=10.0.1.1 FAILED_AUTH=27 DURATION=300s USER=m.kumar@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-05T14:35:48] VPN: Certificate for m.kumar@company.com expired 2 hours ago",
+      "[2024-07-05T14:35:48] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.25",
+      "[2024-07-05T14:35:48] HELPDESK: Ticket #4932 \u2014 'm.kumar VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-05T14:35:48] VPN: m.kumar successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-mkumar",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "5eec2a45",
+    "alert_type": "Data Exfiltration",
+    "source_ip": "10.0.1.37",
+    "destination_ip": "203.0.113.68",
+    "timestamp": "2024-07-05T14:48:56",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T14:48:56] DLP: ALERT SRC=10.0.1.37 DST=203.0.113.68 METHOD=HTTPS Upload DATA_VOLUME=2779MB DURATION=137min CLASSIFICATION=CONFIDENTIAL",
+    "related_logs": [
+      "[2024-07-05T14:48:56] DNS: Anomalous DNS query volume from 10.0.1.37 \u2014 9133 queries/hr to 203.0.113.68 (avg: 50/hr)",
+      "[2024-07-05T14:48:56] PROXY: Large upload 10.0.1.37 -> 203.0.113.68 \u2014 2779MB via HTTPS",
+      "[2024-07-05T14:48:56] EDR: Process rclone.exe detected on 10.0.1.37 \u2014 cloud sync tool (unauthorized)",
+      "[2024-07-05T14:48:56] DLP: 70 files matching PII pattern uploaded"
+    ],
+    "asset_info": {
+      "hostname": "dev-workstation-031",
+      "os": "Windows 11",
+      "role": "Developer Workstation",
+      "criticality": "high",
+      "department": "Engineering"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 53,
+      "hosting_provider": "Unknown VPS",
+      "country": "US"
+    },
+    "correlated_events": [
+      "[2024-07-05T14:48:56] HR: Employee 10.0.1.37 on performance improvement plan \u2014 insider threat flag"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1048",
+    "ground_truth_report_keywords": [
+      "exfiltration",
+      "data",
+      "upload",
+      "https",
+      "T1048",
+      "dlp"
+    ]
+  },
+  {
+    "alert_id": "69936541",
+    "alert_type": "Ransomware",
+    "source_ip": "10.0.1.38",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-05T15:31:01",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T15:31:01] EDR: ALERT Ransomware detected on 10.0.1.38 \u2014 3253 files encrypted in 12 min \u2014 Extension: .enc \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-05T15:31:01] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 3253 file modifications by process cryptsvc.exe",
+      "[2024-07-05T15:31:01] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-05T15:31:01] SMB: Lateral movement attempt from 10.0.1.38 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-05T15:31:01] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-05T15:31:01] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-03",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "REvil",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-05T15:31:01] EDR: Ransomware IOC hash match \u2014 REvil",
+      "[2024-07-05T15:31:01] AD: Suspicious service account login from 10.0.1.38"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "revil",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  },
+  {
+    "alert_id": "0b6cd636",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.18",
+    "destination_ip": "172.16.0.18",
+    "timestamp": "2024-07-05T19:32:25",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T19:32:25] WAF: BLOCK SRC=203.0.113.18 DST=172.16.0.18 URI=/login.php RULE=930100 MSG='Path Traversal Detected' DATA=../../etc/passwd",
+    "related_logs": [
+      "[2024-07-05T19:32:25] APACHE: POST /login.php 403 from 203.0.113.18 \u2014 blocked by mod_security",
+      "[2024-07-05T19:32:25] WAF: 18 path traversal attempts from 203.0.113.18 in last 10 min",
+      "[2024-07-05T19:32:25] IDS: OWASP CRS Rule 930100 triggered \u2014 Path Traversal",
+      "[2024-07-05T19:32:25] WAF: GeoIP block recommended for 203.0.113.18 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-01",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "Python/Django"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 61,
+      "scanner_tool": "Burp Suite",
+      "country": "RU"
+    },
+    "correlated_events": [
+      "[2024-07-05T19:32:25] WAF: Same source attempted XSS on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "path_traversal",
+      "path_traversal",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "81707f20",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.201",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-06T10:36:40",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-06T10:36:40] FIREWALL: SRC=10.0.1.201 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-06T10:36:40] CMDB: 10.0.1.201 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-06T10:36:40] CHANGE_MGMT: CHG99974 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-06T10:36:40] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "a66723a5",
+    "alert_type": "Brute Force",
+    "source_ip": "192.168.1.14",
+    "destination_ip": "10.0.1.49",
+    "timestamp": "2024-07-07T18:03:39",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T18:03:39] SYSLOG: SRC=192.168.1.14 DST=10.0.1.49 PROTO=TCP DST_PORT=443 FAILED_LOGINS=8 DURATION=120s USER=j.smith@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-07T18:03:39] AAD: Failed login j.smith@company.com from 192.168.1.14 (wrong password) x10",
+      "[2024-07-07T18:03:39] AAD: Password reset requested by j.smith@company.com",
+      "[2024-07-07T18:03:39] HELPDESK: Ticket #4432 \u2014 'j.smith locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-07T18:03:39] AAD: Successful login j.smith@company.com from 192.168.1.14 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "e833f5e3",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.51",
+    "destination_ip": "192.168.1.58",
+    "timestamp": "2024-07-03T12:52:02",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-03T12:52:02] FIREWALL: SRC=203.0.113.51 DST=192.168.1.58 PROTO=TCP FLAGS=SYN PORTS=23,443,3306,5432,6379,8080,8443 COUNT=811 DURATION=33s",
+    "related_logs": [
+      "[2024-07-03T12:52:02] FIREWALL: SRC=203.0.113.51 DST=192.168.1.58 PORT=8080 SYN TIMEOUT",
+      "[2024-07-03T12:52:02] FIREWALL: SRC=203.0.113.51 DST=192.168.1.58 PORT=3306 SYN TIMEOUT",
+      "[2024-07-03T12:52:02] FIREWALL: SRC=203.0.113.51 DST=192.168.1.58 PORT=23 SYN TIMEOUT",
+      "[2024-07-03T12:52:02] FIREWALL: SRC=203.0.113.51 DST=192.168.1.58 PORT=443 SYN ACK",
+      "[2024-07-03T12:52:02] IDS: Nmap OS fingerprint detected from 203.0.113.51"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-08",
+      "os": "Ubuntu 22.04",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 78,
+      "known_scanner": true,
+      "country": "CN",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-03T12:52:02] IDS: Port scan from 203.0.113.51 \u2014 226 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "82b070fa",
+    "alert_type": "Botnet C2",
+    "source_ip": "10.0.1.40",
+    "destination_ip": "203.0.113.30",
+    "timestamp": "2024-07-04T23:26:01",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T23:26:01] PROXY: CONNECT SRC=10.0.1.40 DST=203.0.113.30:443 SNI=cdn-sync.xyz BEACON_INTERVAL=120s USER_AGENT=Mozilla/5.0",
+    "related_logs": [
+      "[2024-07-04T23:26:01] DNS: Query cdn-sync.xyz -> 203.0.113.30 (MALICIOUS \u2014 blocklist match)",
+      "[2024-07-04T23:26:01] PROXY: 10.0.1.40 -> cdn-sync.xyz:443 HTTPS \u2014 15 connections in last hour",
+      "[2024-07-04T23:26:01] EDR: Suspicious process svchost.exe PID=5371 -> outbound HTTPS beacon every 120s",
+      "[2024-07-04T23:26:01] FIREWALL: Allow HTTPS 10.0.1.40 -> 203.0.113.30:443 (matched by default rule)"
+    ],
+    "asset_info": {
+      "hostname": "workstation-041",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "last_user": "user491"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 90,
+      "c2_server": true,
+      "malware_family": "Cobalt Strike",
+      "country": "MD"
+    },
+    "correlated_events": [
+      "[2024-07-04T23:26:01] EDR: 3 other endpoints contacting same C2 domain cdn-sync.xyz"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1071",
+    "ground_truth_report_keywords": [
+      "botnet",
+      "c2",
+      "command",
+      "control",
+      "beacon",
+      "cobalt strike",
+      "T1071"
+    ]
+  },
+  {
+    "alert_id": "93806dcc",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.44",
+    "destination_ip": "203.0.113.29",
+    "timestamp": "2024-07-06T09:08:32",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-06T09:08:32] PROXY: SRC=192.168.1.44 DST=203.0.113.29:443 SNI=archive.ubuntu.com BEACON_INTERVAL=60s CONNECTIONS=25 USER_AGENT=Canonical-Update-Agent/1.0",
+    "related_logs": [
+      "[2024-07-06T09:08:32] DNS: Query archive.ubuntu.com -> 203.0.113.29 (CLEAN \u2014 whitelisted vendor domain)",
+      "[2024-07-06T09:08:32] PROXY: 192.168.1.44 -> archive.ubuntu.com:443 HTTPS \u2014 regular interval connections (update check)",
+      "[2024-07-06T09:08:32] SCCM: apt-get scheduled for 192.168.1.44 \u2014 patch Tuesday deployment"
+    ],
+    "asset_info": {
+      "hostname": "workstation-026",
+      "os": "Ubuntu 22.04",
+      "role": "Endpoint",
+      "criticality": "low",
+      "managed": true,
+      "update_policy": "Auto"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "owner": "Canonical",
+      "domain_category": "Software Updates",
+      "country": "US"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "update",
+      "software",
+      "canonical",
+      "scheduled",
+      "legitimate"
+    ]
+  },
+  {
+    "alert_id": "d5ac4a32",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.200",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-05T09:03:35",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-05T09:03:35] FIREWALL: SRC=10.0.1.200 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-05T09:03:35] CMDB: 10.0.1.200 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-05T09:03:35] CHANGE_MGMT: CHG48290 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-05T09:03:35] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "500aea74",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.29",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-07T20:56:08",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T20:56:08] VPN_GATEWAY: SRC=10.8.0.29 DST=10.0.1.1 FAILED_AUTH=23 DURATION=300s USER=j.smith@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-07T20:56:08] VPN: Certificate for j.smith@company.com expired 2 hours ago",
+      "[2024-07-07T20:56:08] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.29",
+      "[2024-07-07T20:56:08] HELPDESK: Ticket #5582 \u2014 'j.smith VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-07T20:56:08] VPN: j.smith successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-jsmith",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "96540158",
+    "alert_type": "Privilege Escalation",
+    "source_ip": "10.0.1.23",
+    "destination_ip": "10.0.1.23",
+    "timestamp": "2024-07-06T14:40:57",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T14:40:57] EDR: ALERT Privilege Escalation on 10.0.1.23 \u2014 PrintNightmare \u2014 User 'www-data' escalated to 'root' \u2014 Process: /tmp/.exploit PID=20026",
+    "related_logs": [
+      "[2024-07-06T14:40:57] LINUX_AUDIT: uid=33(www-data) -> uid=0(root) via execve(/tmp/.exploit)",
+      "[2024-07-06T14:40:57] LINUX_AUDIT: Suspicious setuid call from non-privileged process PID=38540",
+      "[2024-07-06T14:40:57] EDR: New root shell spawned from web server process",
+      "[2024-07-06T14:40:57] SYSLOG: sudo: www-data : command not allowed ; TTY=pts/0 ; COMMAND=/bin/bash"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-02",
+      "os": "RHEL 8",
+      "role": "Application Server",
+      "criticality": "high",
+      "running_services": [
+        "apache2",
+        "postgresql"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "cve": "N/A"
+    },
+    "correlated_events": [
+      "[2024-07-06T14:40:57] IDS: Reverse shell detected from 10.0.1.23 to external IP",
+      "[2024-07-06T14:40:57] EDR: Suspicious /etc/shadow read by www-data"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1068",
+    "ground_truth_report_keywords": [
+      "privilege",
+      "escalation",
+      "root",
+      "exploit",
+      "T1068"
+    ]
+  },
+  {
+    "alert_id": "3c532c18",
+    "alert_type": "Web Attack",
+    "source_ip": "192.168.1.42",
+    "destination_ip": "172.16.0.14",
+    "timestamp": "2024-07-06T23:45:18",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T23:45:18] WAF: BLOCK SRC=192.168.1.42 DST=172.16.0.14 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-06T23:45:18] WAF: 312 attack attempts from 192.168.1.42 in last hour",
+      "[2024-07-06T23:45:18] IDS: Multiple OWASP signatures triggered from 192.168.1.42",
+      "[2024-07-06T23:45:18] CHANGE_MGMT: CHG73242 \u2014 Authorized pentest by Bishop Fox \u2014 Window: July 1-7 2024",
+      "[2024-07-06T23:45:18] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "Bishop Fox"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "bishop"
+    ]
+  },
+  {
+    "alert_id": "1eaf82d6",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.200",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-06T10:55:00",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-06T10:55:00] FIREWALL: SRC=10.0.1.200 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-06T10:55:00] CMDB: 10.0.1.200 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-06T10:55:00] CHANGE_MGMT: CHG85243 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-06T10:55:00] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "3b40903c",
+    "alert_type": "Phishing",
+    "source_ip": "203.0.113.41",
+    "destination_ip": "10.0.1.49",
+    "timestamp": "2024-07-07T14:30:35",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T14:30:35] EMAIL_GATEWAY: SUSPICIOUS SRC=203.0.113.41 TO=r.williams@company.com SUBJECT='Urgent: Password Expiry' URL=login-office365.xyz/login VERDICT=PHISHING SPF=FAIL DKIM=FAIL",
+    "related_logs": [
+      "[2024-07-07T14:30:35] PROXY: r.williams workstation (10.0.1.49) visited https://login-office365.xyz/login",
+      "[2024-07-07T14:30:35] AAD: Successful login for r.williams@company.com from IP 203.0.113.41 (IMPOSSIBLE TRAVEL \u2014 last login from IN, now from NG)",
+      "[2024-07-07T14:30:35] EMAIL_GATEWAY: Same phishing URL sent to 45 employees",
+      "[2024-07-07T14:30:35] WINDOWS_EVENT: EventID=4624 Logon \u2014 r.williams from 203.0.113.41 (MFA bypassed)"
+    ],
+    "asset_info": {
+      "hostname": "laptop-rwilliams",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "user": "r.williams@company.com",
+      "department": "Marketing"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 91,
+      "phishing_domain": "login-office365.xyz",
+      "first_seen": "2 hours ago",
+      "country": "NG"
+    },
+    "correlated_events": [
+      "[2024-07-07T14:30:35] SIEM: 10 users clicked same phishing link in last 30 min"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1566",
+    "ground_truth_report_keywords": [
+      "phishing",
+      "credential",
+      "email",
+      "login",
+      "login-office365",
+      "T1566"
+    ]
+  },
+  {
+    "alert_id": "b8e0222b",
+    "alert_type": "Reconnaissance",
+    "source_ip": "203.0.113.34",
+    "destination_ip": "192.168.0.0/16",
+    "timestamp": "2024-07-06T16:25:15",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-06T16:25:15] IDS: SCAN SRC=203.0.113.34 DST=192.168.0.0/16 TYPE=ICMP_SWEEP+SYN_SCAN HOSTS_PROBED=802 DURATION=113s TOOL=masscan",
+    "related_logs": [
+      "[2024-07-06T16:25:15] FIREWALL: ICMP sweep from 203.0.113.34 \u2014 1908 hosts blocked",
+      "[2024-07-06T16:25:15] IDS: SYN scan on subnet 192.168.1.0/24 from 203.0.113.34",
+      "[2024-07-06T16:25:15] NETFLOW: 203.0.113.34 contacted 51 unique IPs in 60s"
+    ],
+    "asset_info": {
+      "hostname": "dmz-fw-01",
+      "os": "Palo Alto PAN-OS 11.1",
+      "role": "Perimeter Firewall",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 46,
+      "first_seen": "28 hours ago",
+      "country": "DE"
+    },
+    "correlated_events": [
+      "[2024-07-06T16:25:15] IDS: Follow-up targeted scan from 203.0.113.34 on port 443 \u2014 20 min later"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1595",
+    "ground_truth_report_keywords": [
+      "reconnaissance",
+      "scanning",
+      "active",
+      "masscan",
+      "T1595"
+    ]
+  },
+  {
+    "alert_id": "a7b4f2b4",
+    "alert_type": "Data Exfiltration",
+    "source_ip": "192.168.1.34",
+    "destination_ip": "203.0.113.13",
+    "timestamp": "2024-07-05T18:43:58",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T18:43:58] DLP: ALERT SRC=192.168.1.34 DST=203.0.113.13 METHOD=HTTPS Upload DATA_VOLUME=3749MB DURATION=80min CLASSIFICATION=CONFIDENTIAL",
+    "related_logs": [
+      "[2024-07-05T18:43:58] DNS: Anomalous DNS query volume from 192.168.1.34 \u2014 6245 queries/hr to 203.0.113.13 (avg: 50/hr)",
+      "[2024-07-05T18:43:58] PROXY: Large upload 192.168.1.34 -> 203.0.113.13 \u2014 3749MB via HTTPS",
+      "[2024-07-05T18:43:58] EDR: Process rclone.exe detected on 192.168.1.34 \u2014 cloud sync tool (unauthorized)",
+      "[2024-07-05T18:43:58] DLP: 112 files matching PII pattern uploaded"
+    ],
+    "asset_info": {
+      "hostname": "dev-workstation-007",
+      "os": "Windows 11",
+      "role": "Developer Workstation",
+      "criticality": "high",
+      "department": "Legal"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 54,
+      "hosting_provider": "Dropbox",
+      "country": "CH"
+    },
+    "correlated_events": [
+      "[2024-07-05T18:43:58] HR: Employee 192.168.1.34 on performance improvement plan \u2014 insider threat flag"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1048",
+    "ground_truth_report_keywords": [
+      "exfiltration",
+      "data",
+      "upload",
+      "https",
+      "T1048",
+      "dlp"
+    ]
+  },
+  {
+    "alert_id": "57d58dbc",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.22",
+    "destination_ip": "10.0.1.17",
+    "timestamp": "2024-07-06T20:21:51",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-06T20:21:51] SYSLOG: SRC=203.0.113.22 DST=10.0.1.17 PROTO=TCP DST_PORT=22 FAILED_LOGINS=311 DURATION=109s USER_LIST=root,admin,ubuntu,test SERVICE=SSH",
+    "related_logs": [
+      "[2024-07-06T20:21:51] sshd: Failed password for root from 203.0.113.22 port 46232",
+      "[2024-07-06T20:21:51] sshd: Failed password for admin from 203.0.113.22 port 57573",
+      "[2024-07-06T20:21:51] PAM: 311 authentication failures; logname= uid=0 euid=0 tty=ssh",
+      "[2024-07-06T20:21:51] FAIL2BAN: Ban 203.0.113.22 after 311 failures on ssh"
+    ],
+    "asset_info": {
+      "hostname": "jump-srv-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 89,
+      "known_brute_forcer": true,
+      "country": "KP",
+      "total_reports": 143
+    },
+    "correlated_events": [
+      "[2024-07-06T20:21:51] FIREWALL: Rate limit triggered for 203.0.113.22 on port 22",
+      "[2024-07-06T20:21:51] IDS: SSH brute force signature matched from 203.0.113.22"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "ssh",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "608993d5",
+    "alert_type": "Botnet C2",
+    "source_ip": "10.0.1.19",
+    "destination_ip": "203.0.113.70",
+    "timestamp": "2024-07-05T14:39:44",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T14:39:44] PROXY: SRC=10.0.1.19 DST=203.0.113.70:443 SNI=ts01-b.cloudsink.net BEACON_INTERVAL=60s CONNECTIONS=25 USER_AGENT=CrowdStrike-Update-Agent/1.0",
+    "related_logs": [
+      "[2024-07-05T14:39:44] DNS: Query ts01-b.cloudsink.net -> 203.0.113.70 (CLEAN \u2014 whitelisted vendor domain)",
+      "[2024-07-05T14:39:44] PROXY: 10.0.1.19 -> ts01-b.cloudsink.net:443 HTTPS \u2014 regular interval connections (update check)",
+      "[2024-07-05T14:39:44] SCCM: CrowdStrike Sensor scheduled for 10.0.1.19 \u2014 patch Tuesday deployment"
+    ],
+    "asset_info": {
+      "hostname": "workstation-167",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "low",
+      "managed": true,
+      "update_policy": "Auto"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "owner": "CrowdStrike",
+      "domain_category": "Software Updates",
+      "country": "US"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "update",
+      "software",
+      "crowdstrike",
+      "scheduled",
+      "legitimate"
+    ]
+  },
+  {
+    "alert_id": "d385c868",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.20",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-04T20:15:36",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T20:15:36] VPN_GATEWAY: SRC=10.8.0.20 DST=10.0.1.1 FAILED_AUTH=22 DURATION=300s USER=a.patel@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-04T20:15:36] VPN: Certificate for a.patel@company.com expired 2 hours ago",
+      "[2024-07-04T20:15:36] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.20",
+      "[2024-07-04T20:15:36] HELPDESK: Ticket #5753 \u2014 'a.patel VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-04T20:15:36] VPN: a.patel successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-apatel",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "f5845d8c",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.45",
+    "destination_ip": "192.168.1.18",
+    "timestamp": "2024-07-05T11:23:22",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-05T11:23:22] FIREWALL: SRC=203.0.113.45 DST=192.168.1.18 PROTO=TCP FLAGS=SYN PORTS=23,80,443,3306,6379,27017 COUNT=773 DURATION=32s",
+    "related_logs": [
+      "[2024-07-05T11:23:22] FIREWALL: SRC=203.0.113.45 DST=192.168.1.18 PORT=27017 SYN TIMEOUT",
+      "[2024-07-05T11:23:22] FIREWALL: SRC=203.0.113.45 DST=192.168.1.18 PORT=3306 SYN TIMEOUT",
+      "[2024-07-05T11:23:22] FIREWALL: SRC=203.0.113.45 DST=192.168.1.18 PORT=23 SYN TIMEOUT",
+      "[2024-07-05T11:23:22] FIREWALL: SRC=203.0.113.45 DST=192.168.1.18 PORT=80 SYN ACK",
+      "[2024-07-05T11:23:22] IDS: Nmap OS fingerprint detected from 203.0.113.45"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-05",
+      "os": "Debian 12",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 92,
+      "known_scanner": true,
+      "country": "VN",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-05T11:23:22] IDS: Port scan from 203.0.113.45 \u2014 212 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "22addb78",
+    "alert_type": "Web Attack",
+    "source_ip": "192.168.1.19",
+    "destination_ip": "172.16.0.23",
+    "timestamp": "2024-07-03T12:33:23",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-03T12:33:23] WAF: BLOCK SRC=192.168.1.19 DST=172.16.0.23 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-03T12:33:23] WAF: 420 attack attempts from 192.168.1.19 in last hour",
+      "[2024-07-03T12:33:23] IDS: Multiple OWASP signatures triggered from 192.168.1.19",
+      "[2024-07-03T12:33:23] CHANGE_MGMT: CHG67939 \u2014 Authorized pentest by Internal Red Team \u2014 Window: July 1-7 2024",
+      "[2024-07-03T12:33:23] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "Internal Red Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "internal"
+    ]
+  },
+  {
+    "alert_id": "ac97fd0e",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.24",
+    "destination_ip": "10.0.1.13",
+    "timestamp": "2024-07-05T12:14:08",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-05T12:14:08] FIREWALL: SRC=203.0.113.24 DST=10.0.1.13 PROTO=TCP FLAGS=SYN PORTS=22,23,3389,8080,27017 COUNT=330 DURATION=13s",
+    "related_logs": [
+      "[2024-07-05T12:14:08] FIREWALL: SRC=203.0.113.24 DST=10.0.1.13 PORT=27017 SYN TIMEOUT",
+      "[2024-07-05T12:14:08] FIREWALL: SRC=203.0.113.24 DST=10.0.1.13 PORT=3389 SYN TIMEOUT",
+      "[2024-07-05T12:14:08] FIREWALL: SRC=203.0.113.24 DST=10.0.1.13 PORT=23 SYN TIMEOUT",
+      "[2024-07-05T12:14:08] FIREWALL: SRC=203.0.113.24 DST=10.0.1.13 PORT=8080 SYN TIMEOUT",
+      "[2024-07-05T12:14:08] IDS: Nmap OS fingerprint detected from 203.0.113.24"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-04",
+      "os": "Ubuntu 22.04",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 86,
+      "known_scanner": true,
+      "country": "VN",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-05T12:14:08] IDS: Port scan from 203.0.113.24 \u2014 113 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "a97721e1",
+    "alert_type": "DDoS",
+    "source_ip": "203.0.113.59",
+    "destination_ip": "172.16.0.18",
+    "timestamp": "2024-07-06T13:27:44",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T13:27:44] FIREWALL: DDOS SRC=203.0.113.59 DST=172.16.0.18 TYPE=HTTP Flood PPS=100289 BPS=1.0Gbps DURATION=231s",
+    "related_logs": [
+      "[2024-07-06T13:27:44] FIREWALL: Rate limit exceeded SRC=203.0.113.59 PPS=100289",
+      "[2024-07-06T13:27:44] NETFLOW: Anomalous HTTP flood on interface eth0",
+      "[2024-07-06T13:27:44] IDS: ALERT HTTP Flood detected \u2014 threshold exceeded",
+      "[2024-07-06T13:27:44] LOAD_BALANCER: Health check FAILED for backend pool web-cluster \u2014 0/3 healthy"
+    ],
+    "asset_info": {
+      "hostname": "lb-01",
+      "os": "F5 BIG-IP",
+      "role": "Load Balancer",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "botnet": "Mantis",
+      "country": "DE",
+      "attack_type": "HTTP Flood"
+    },
+    "correlated_events": [
+      "[2024-07-06T13:27:44] NOC: Service degradation \u2014 64% packet loss reported",
+      "[2024-07-06T13:27:44] CDN: Origin response time exceeded 30s"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1498",
+    "ground_truth_report_keywords": [
+      "ddos",
+      "flood",
+      "denial",
+      "service",
+      "http",
+      "T1498"
+    ]
+  },
+  {
+    "alert_id": "06fed2d1",
+    "alert_type": "Botnet C2",
+    "source_ip": "10.0.1.26",
+    "destination_ip": "203.0.113.15",
+    "timestamp": "2024-07-05T14:57:59",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T14:57:59] PROXY: CONNECT SRC=10.0.1.26 DST=203.0.113.15:443 SNI=cdn-api.xyz BEACON_INTERVAL=30s USER_AGENT=Mozilla/5.0",
+    "related_logs": [
+      "[2024-07-05T14:57:59] DNS: Query cdn-api.xyz -> 203.0.113.15 (MALICIOUS \u2014 blocklist match)",
+      "[2024-07-05T14:57:59] PROXY: 10.0.1.26 -> cdn-api.xyz:443 HTTPS \u2014 15 connections in last hour",
+      "[2024-07-05T14:57:59] EDR: Suspicious process svchost.exe PID=5088 -> outbound HTTPS beacon every 30s",
+      "[2024-07-05T14:57:59] FIREWALL: Allow HTTPS 10.0.1.26 -> 203.0.113.15:443 (matched by default rule)"
+    ],
+    "asset_info": {
+      "hostname": "workstation-171",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "last_user": "user462"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 98,
+      "c2_server": true,
+      "malware_family": "REvil",
+      "country": "MD"
+    },
+    "correlated_events": [
+      "[2024-07-05T14:57:59] EDR: 3 other endpoints contacting same C2 domain cdn-api.xyz"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1071",
+    "ground_truth_report_keywords": [
+      "botnet",
+      "c2",
+      "command",
+      "control",
+      "beacon",
+      "revil",
+      "T1071"
+    ]
+  },
+  {
+    "alert_id": "b6e94c8f",
+    "alert_type": "Ransomware",
+    "source_ip": "10.0.1.58",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-06T09:22:19",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T09:22:19] EDR: ALERT Ransomware detected on 10.0.1.58 \u2014 3932 files encrypted in 10 min \u2014 Extension: .encrypted \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-06T09:22:19] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 3932 file modifications by process cryptsvc.exe",
+      "[2024-07-06T09:22:19] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-06T09:22:19] SMB: Lateral movement attempt from 10.0.1.58 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-06T09:22:19] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-06T09:22:19] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-02",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "REvil",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-06T09:22:19] EDR: Ransomware IOC hash match \u2014 REvil",
+      "[2024-07-06T09:22:19] AD: Suspicious service account login from 10.0.1.58"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "revil",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  },
+  {
+    "alert_id": "1b0924a4",
+    "alert_type": "Brute Force",
+    "source_ip": "10.0.1.19",
+    "destination_ip": "192.168.1.47",
+    "timestamp": "2024-07-04T23:16:50",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T23:16:50] SYSLOG: SRC=10.0.1.19 DST=192.168.1.47 PROTO=TCP DST_PORT=443 FAILED_LOGINS=8 DURATION=120s USER=d.wilson@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-04T23:16:50] AAD: Failed login d.wilson@company.com from 10.0.1.19 (wrong password) x8",
+      "[2024-07-04T23:16:50] AAD: Password reset requested by d.wilson@company.com",
+      "[2024-07-04T23:16:50] HELPDESK: Ticket #4235 \u2014 'd.wilson locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-04T23:16:50] AAD: Successful login d.wilson@company.com from 10.0.1.19 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "ACT Fibernet",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "7d760112",
+    "alert_type": "Botnet C2",
+    "source_ip": "10.0.1.22",
+    "destination_ip": "203.0.113.77",
+    "timestamp": "2024-07-06T09:46:09",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-06T09:46:09] PROXY: SRC=10.0.1.22 DST=203.0.113.77:443 SNI=ts01-b.cloudsink.net BEACON_INTERVAL=60s CONNECTIONS=25 USER_AGENT=CrowdStrike-Update-Agent/1.0",
+    "related_logs": [
+      "[2024-07-06T09:46:09] DNS: Query ts01-b.cloudsink.net -> 203.0.113.77 (CLEAN \u2014 whitelisted vendor domain)",
+      "[2024-07-06T09:46:09] PROXY: 10.0.1.22 -> ts01-b.cloudsink.net:443 HTTPS \u2014 regular interval connections (update check)",
+      "[2024-07-06T09:46:09] SCCM: CrowdStrike Sensor scheduled for 10.0.1.22 \u2014 patch Tuesday deployment"
+    ],
+    "asset_info": {
+      "hostname": "workstation-168",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "low",
+      "managed": true,
+      "update_policy": "Auto"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "owner": "CrowdStrike",
+      "domain_category": "Software Updates",
+      "country": "US"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "update",
+      "software",
+      "crowdstrike",
+      "scheduled",
+      "legitimate"
+    ]
+  },
+  {
+    "alert_id": "bb04d077",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.201",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-06T16:28:21",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-06T16:28:21] FIREWALL: SRC=10.0.1.201 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-06T16:28:21] CMDB: 10.0.1.201 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-06T16:28:21] CHANGE_MGMT: CHG34164 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-06T16:28:21] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "32b56372",
+    "alert_type": "DDoS",
+    "source_ip": "10.0.1.15",
+    "destination_ip": "192.168.1.57",
+    "timestamp": "2024-07-04T16:33:41",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-04T16:33:41] FIREWALL: SRC=10.0.1.15 DST=192.168.1.57 PROTO=TCP DST_PORT=8080 PPS=50000 BPS=200Mbps DURATION=60s APP=inventory-refresh",
+    "related_logs": [
+      "[2024-07-04T16:33:41] CRON: Job 'inventory-refresh' started on 10.0.1.15 \u2014 scheduled daily at 02:00 UTC",
+      "[2024-07-04T16:33:41] MONITORING: Service 192.168.1.57:8080 responding normally (HTTP 200, latency 15ms)",
+      "[2024-07-04T16:33:41] APP_LOG: inventory-refresh processing 245834 records \u2014 expected runtime: 45min"
+    ],
+    "asset_info": {
+      "hostname": "batch-worker-01",
+      "os": "Ubuntu 22.04",
+      "role": "Batch Processing Server",
+      "criticality": "low",
+      "scheduled_job": true,
+      "job_owner": "data-engineering@company.com"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "batch",
+      "scheduled",
+      "normal",
+      "traffic",
+      "cron"
+    ]
+  },
+  {
+    "alert_id": "1652ccc5",
+    "alert_type": "Data Exfiltration",
+    "source_ip": "192.168.1.36",
+    "destination_ip": "203.0.113.25",
+    "timestamp": "2024-07-07T21:02:22",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T21:02:22] DLP: ALERT SRC=192.168.1.36 DST=203.0.113.25 METHOD=FTP Upload DATA_VOLUME=4009MB DURATION=124min CLASSIFICATION=CONFIDENTIAL",
+    "related_logs": [
+      "[2024-07-07T21:02:22] DNS: Anomalous DNS query volume from 192.168.1.36 \u2014 6129 queries/hr to 203.0.113.25 (avg: 50/hr)",
+      "[2024-07-07T21:02:22] PROXY: Large upload 192.168.1.36 -> 203.0.113.25 \u2014 4009MB via FTP",
+      "[2024-07-07T21:02:22] EDR: Process rclone.exe detected on 192.168.1.36 \u2014 cloud sync tool (unauthorized)",
+      "[2024-07-07T21:02:22] DLP: 179 files matching PII pattern uploaded"
+    ],
+    "asset_info": {
+      "hostname": "dev-workstation-042",
+      "os": "Windows 11",
+      "role": "Developer Workstation",
+      "criticality": "high",
+      "department": "Finance"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 30,
+      "hosting_provider": "Dropbox",
+      "country": "NL"
+    },
+    "correlated_events": [
+      "[2024-07-07T21:02:22] HR: Employee 192.168.1.36 on performance improvement plan \u2014 insider threat flag"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1048",
+    "ground_truth_report_keywords": [
+      "exfiltration",
+      "data",
+      "upload",
+      "ftp",
+      "T1048",
+      "dlp"
+    ]
+  },
+  {
+    "alert_id": "424e7ee8",
+    "alert_type": "Web Attack",
+    "source_ip": "10.0.1.11",
+    "destination_ip": "172.16.0.27",
+    "timestamp": "2024-07-06T10:14:53",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T10:14:53] WAF: BLOCK SRC=10.0.1.11 DST=172.16.0.27 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-06T10:14:53] WAF: 336 attack attempts from 10.0.1.11 in last hour",
+      "[2024-07-06T10:14:53] IDS: Multiple OWASP signatures triggered from 10.0.1.11",
+      "[2024-07-06T10:14:53] CHANGE_MGMT: CHG25396 \u2014 Authorized pentest by CrowdStrike Red Team \u2014 Window: July 1-7 2024",
+      "[2024-07-06T10:14:53] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "CrowdStrike Red Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "crowdstrike"
+    ]
+  },
+  {
+    "alert_id": "36bdadd6",
+    "alert_type": "Brute Force",
+    "source_ip": "192.168.1.44",
+    "destination_ip": "10.0.1.20",
+    "timestamp": "2024-07-04T12:11:35",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T12:11:35] SYSLOG: SRC=192.168.1.44 DST=10.0.1.20 PROTO=TCP DST_PORT=443 FAILED_LOGINS=7 DURATION=120s USER=j.smith@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-04T12:11:35] AAD: Failed login j.smith@company.com from 192.168.1.44 (wrong password) x5",
+      "[2024-07-04T12:11:35] AAD: Password reset requested by j.smith@company.com",
+      "[2024-07-04T12:11:35] HELPDESK: Ticket #4836 \u2014 'j.smith locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-04T12:11:35] AAD: Successful login j.smith@company.com from 192.168.1.44 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "bfdc534a",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.200",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-04T10:35:48",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-04T10:35:48] FIREWALL: SRC=10.0.1.200 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-04T10:35:48] CMDB: 10.0.1.200 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-04T10:35:48] CHANGE_MGMT: CHG64548 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-04T10:35:48] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "6bc7a91e",
+    "alert_type": "DDoS",
+    "source_ip": "203.0.113.45",
+    "destination_ip": "172.16.0.24",
+    "timestamp": "2024-07-04T22:59:04",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-04T22:59:04] FIREWALL: DDOS SRC=203.0.113.45 DST=172.16.0.24 TYPE=HTTP Flood PPS=185909 BPS=2.7Gbps DURATION=401s",
+    "related_logs": [
+      "[2024-07-04T22:59:04] FIREWALL: Rate limit exceeded SRC=203.0.113.45 PPS=185909",
+      "[2024-07-04T22:59:04] NETFLOW: Anomalous HTTP flood on interface eth0",
+      "[2024-07-04T22:59:04] IDS: ALERT HTTP Flood detected \u2014 threshold exceeded",
+      "[2024-07-04T22:59:04] LOAD_BALANCER: Health check FAILED for backend pool web-cluster \u2014 0/3 healthy"
+    ],
+    "asset_info": {
+      "hostname": "lb-01",
+      "os": "F5 BIG-IP",
+      "role": "Load Balancer",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "botnet": "Mirai",
+      "country": "DE",
+      "attack_type": "HTTP Flood"
+    },
+    "correlated_events": [
+      "[2024-07-04T22:59:04] NOC: Service degradation \u2014 64% packet loss reported",
+      "[2024-07-04T22:59:04] CDN: Origin response time exceeded 30s"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1498",
+    "ground_truth_report_keywords": [
+      "ddos",
+      "flood",
+      "denial",
+      "service",
+      "http",
+      "T1498"
+    ]
+  },
+  {
+    "alert_id": "b1b9065f",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.69",
+    "destination_ip": "192.168.1.27",
+    "timestamp": "2024-07-05T17:55:00",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-05T17:55:00] FIREWALL: SRC=203.0.113.69 DST=192.168.1.27 PROTO=TCP FLAGS=SYN PORTS=23,3306,3389,5432,27017 COUNT=600 DURATION=35s",
+    "related_logs": [
+      "[2024-07-05T17:55:00] FIREWALL: SRC=203.0.113.69 DST=192.168.1.27 PORT=27017 SYN TIMEOUT",
+      "[2024-07-05T17:55:00] FIREWALL: SRC=203.0.113.69 DST=192.168.1.27 PORT=3389 SYN TIMEOUT",
+      "[2024-07-05T17:55:00] FIREWALL: SRC=203.0.113.69 DST=192.168.1.27 PORT=3306 SYN TIMEOUT",
+      "[2024-07-05T17:55:00] FIREWALL: SRC=203.0.113.69 DST=192.168.1.27 PORT=5432 SYN TIMEOUT",
+      "[2024-07-05T17:55:00] IDS: Nmap OS fingerprint detected from 203.0.113.69"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-03",
+      "os": "CentOS 7",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 70,
+      "known_scanner": true,
+      "country": "NG",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-05T17:55:00] IDS: Port scan from 203.0.113.69 \u2014 468 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "a051dbef",
+    "alert_type": "Web Attack",
+    "source_ip": "192.168.1.12",
+    "destination_ip": "172.16.0.25",
+    "timestamp": "2024-07-05T19:25:52",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T19:25:52] WAF: BLOCK SRC=192.168.1.12 DST=172.16.0.25 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-05T19:25:52] WAF: 332 attack attempts from 192.168.1.12 in last hour",
+      "[2024-07-05T19:25:52] IDS: Multiple OWASP signatures triggered from 192.168.1.12",
+      "[2024-07-05T19:25:52] CHANGE_MGMT: CHG21542 \u2014 Authorized pentest by CrowdStrike Red Team \u2014 Window: July 1-7 2024",
+      "[2024-07-05T19:25:52] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "CrowdStrike Red Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "crowdstrike"
+    ]
+  },
+  {
+    "alert_id": "7cdf4d77",
+    "alert_type": "Brute Force",
+    "source_ip": "192.168.1.48",
+    "destination_ip": "192.168.1.36",
+    "timestamp": "2024-07-06T13:02:14",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-06T13:02:14] SYSLOG: SRC=192.168.1.48 DST=192.168.1.36 PROTO=TCP DST_PORT=443 FAILED_LOGINS=9 DURATION=120s USER=m.kumar@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-06T13:02:14] AAD: Failed login m.kumar@company.com from 192.168.1.48 (wrong password) x10",
+      "[2024-07-06T13:02:14] AAD: Password reset requested by m.kumar@company.com",
+      "[2024-07-06T13:02:14] HELPDESK: Ticket #5760 \u2014 'm.kumar locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-06T13:02:14] AAD: Successful login m.kumar@company.com from 192.168.1.48 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "64064332",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.54",
+    "destination_ip": "203.0.113.66",
+    "timestamp": "2024-07-07T20:27:35",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T20:27:35] PROXY: CONNECT SRC=192.168.1.54 DST=203.0.113.66:443 SNI=cdn-updates.xyz BEACON_INTERVAL=30s USER_AGENT=Mozilla/5.0",
+    "related_logs": [
+      "[2024-07-07T20:27:35] DNS: Query cdn-updates.xyz -> 203.0.113.66 (MALICIOUS \u2014 blocklist match)",
+      "[2024-07-07T20:27:35] PROXY: 192.168.1.54 -> cdn-updates.xyz:443 HTTPS \u2014 15 connections in last hour",
+      "[2024-07-07T20:27:35] EDR: Suspicious process svchost.exe PID=9938 -> outbound HTTPS beacon every 30s",
+      "[2024-07-07T20:27:35] FIREWALL: Allow HTTPS 192.168.1.54 -> 203.0.113.66:443 (matched by default rule)"
+    ],
+    "asset_info": {
+      "hostname": "workstation-010",
+      "os": "Windows 10",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "last_user": "user696"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 98,
+      "c2_server": true,
+      "malware_family": "Emotet",
+      "country": "RO"
+    },
+    "correlated_events": [
+      "[2024-07-07T20:27:35] EDR: 5 other endpoints contacting same C2 domain cdn-updates.xyz"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1071",
+    "ground_truth_report_keywords": [
+      "botnet",
+      "c2",
+      "command",
+      "control",
+      "beacon",
+      "emotet",
+      "T1071"
+    ]
+  },
+  {
+    "alert_id": "156caedd",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.14",
+    "destination_ip": "10.0.1.52",
+    "timestamp": "2024-07-03T17:15:17",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-03T17:15:17] SYSLOG: SRC=203.0.113.14 DST=10.0.1.52 PROTO=TCP DST_PORT=22 FAILED_LOGINS=697 DURATION=198s USER_LIST=root,admin,ubuntu,test SERVICE=SSH",
+    "related_logs": [
+      "[2024-07-03T17:15:17] sshd: Failed password for root from 203.0.113.14 port 44335",
+      "[2024-07-03T17:15:17] sshd: Failed password for admin from 203.0.113.14 port 58711",
+      "[2024-07-03T17:15:17] PAM: 697 authentication failures; logname= uid=0 euid=0 tty=ssh",
+      "[2024-07-03T17:15:17] FAIL2BAN: Ban 203.0.113.14 after 697 failures on ssh"
+    ],
+    "asset_info": {
+      "hostname": "gateway-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "known_brute_forcer": true,
+      "country": "CN",
+      "total_reports": 451
+    },
+    "correlated_events": [
+      "[2024-07-03T17:15:17] FIREWALL: Rate limit triggered for 203.0.113.14 on port 22",
+      "[2024-07-03T17:15:17] IDS: SSH brute force signature matched from 203.0.113.14"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "ssh",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "722b9290",
+    "alert_type": "DDoS",
+    "source_ip": "203.0.113.40",
+    "destination_ip": "172.16.0.22",
+    "timestamp": "2024-07-03T23:36:15",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-03T23:36:15] FIREWALL: DDOS SRC=203.0.113.40 DST=172.16.0.22 TYPE=DNS Amplification PPS=161183 BPS=0.7Gbps DURATION=456s",
+    "related_logs": [
+      "[2024-07-03T23:36:15] FIREWALL: Rate limit exceeded SRC=203.0.113.40 PPS=161183",
+      "[2024-07-03T23:36:15] NETFLOW: Anomalous DNS flood on interface eth0",
+      "[2024-07-03T23:36:15] IDS: ALERT DNS Amplification detected \u2014 threshold exceeded",
+      "[2024-07-03T23:36:15] LOAD_BALANCER: Health check FAILED for backend pool web-cluster \u2014 0/7 healthy"
+    ],
+    "asset_info": {
+      "hostname": "lb-01",
+      "os": "F5 BIG-IP",
+      "role": "Load Balancer",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "botnet": "Mantis",
+      "country": "DE",
+      "attack_type": "DNS Amplification"
+    },
+    "correlated_events": [
+      "[2024-07-03T23:36:15] NOC: Service degradation \u2014 50% packet loss reported",
+      "[2024-07-03T23:36:15] CDN: Origin response time exceeded 30s"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1498",
+    "ground_truth_report_keywords": [
+      "ddos",
+      "flood",
+      "denial",
+      "service",
+      "dns",
+      "T1498"
+    ]
+  },
+  {
+    "alert_id": "8c6b4ec0",
+    "alert_type": "Web Attack",
+    "source_ip": "10.0.1.50",
+    "destination_ip": "172.16.0.18",
+    "timestamp": "2024-07-05T10:49:25",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T10:49:25] WAF: BLOCK SRC=10.0.1.50 DST=172.16.0.18 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-05T10:49:25] WAF: 436 attack attempts from 10.0.1.50 in last hour",
+      "[2024-07-05T10:49:25] IDS: Multiple OWASP signatures triggered from 10.0.1.50",
+      "[2024-07-05T10:49:25] CHANGE_MGMT: CHG81118 \u2014 Authorized pentest by CrowdStrike Red Team \u2014 Window: July 1-7 2024",
+      "[2024-07-05T10:49:25] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "CrowdStrike Red Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "crowdstrike"
+    ]
+  },
+  {
+    "alert_id": "c715cea4",
+    "alert_type": "DDoS",
+    "source_ip": "192.168.1.46",
+    "destination_ip": "192.168.1.33",
+    "timestamp": "2024-07-07T09:48:43",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T09:48:43] FIREWALL: SRC=192.168.1.46 DST=192.168.1.33 PROTO=TCP DST_PORT=8080 PPS=50000 BPS=200Mbps DURATION=60s APP=log-aggregation",
+    "related_logs": [
+      "[2024-07-07T09:48:43] CRON: Job 'log-aggregation' started on 192.168.1.46 \u2014 scheduled daily at 02:00 UTC",
+      "[2024-07-07T09:48:43] MONITORING: Service 192.168.1.33:8080 responding normally (HTTP 200, latency 15ms)",
+      "[2024-07-07T09:48:43] APP_LOG: log-aggregation processing 402119 records \u2014 expected runtime: 45min"
+    ],
+    "asset_info": {
+      "hostname": "batch-worker-01",
+      "os": "Ubuntu 22.04",
+      "role": "Batch Processing Server",
+      "criticality": "low",
+      "scheduled_job": true,
+      "job_owner": "data-engineering@company.com"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "batch",
+      "scheduled",
+      "normal",
+      "traffic",
+      "cron"
+    ]
+  },
+  {
+    "alert_id": "064b70f5",
+    "alert_type": "DDoS",
+    "source_ip": "203.0.113.11",
+    "destination_ip": "172.16.0.12",
+    "timestamp": "2024-07-04T11:26:31",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-04T11:26:31] FIREWALL: DDOS SRC=203.0.113.11 DST=172.16.0.12 TYPE=HTTP Flood PPS=108016 BPS=2.7Gbps DURATION=582s",
+    "related_logs": [
+      "[2024-07-04T11:26:31] FIREWALL: Rate limit exceeded SRC=203.0.113.11 PPS=108016",
+      "[2024-07-04T11:26:31] NETFLOW: Anomalous HTTP flood on interface eth0",
+      "[2024-07-04T11:26:31] IDS: ALERT HTTP Flood detected \u2014 threshold exceeded",
+      "[2024-07-04T11:26:31] LOAD_BALANCER: Health check FAILED for backend pool web-cluster \u2014 0/3 healthy"
+    ],
+    "asset_info": {
+      "hostname": "lb-01",
+      "os": "F5 BIG-IP",
+      "role": "Load Balancer",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "botnet": "Mirai",
+      "country": "BR",
+      "attack_type": "HTTP Flood"
+    },
+    "correlated_events": [
+      "[2024-07-04T11:26:31] NOC: Service degradation \u2014 30% packet loss reported",
+      "[2024-07-04T11:26:31] CDN: Origin response time exceeded 30s"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1498",
+    "ground_truth_report_keywords": [
+      "ddos",
+      "flood",
+      "denial",
+      "service",
+      "http",
+      "T1498"
+    ]
+  },
+  {
+    "alert_id": "dc3ac081",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.200",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-04T11:51:36",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-04T11:51:36] FIREWALL: SRC=10.0.1.200 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-04T11:51:36] CMDB: 10.0.1.200 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-04T11:51:36] CHANGE_MGMT: CHG49824 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-04T11:51:36] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "fe503286",
+    "alert_type": "Privilege Escalation",
+    "source_ip": "10.0.1.13",
+    "destination_ip": "10.0.1.13",
+    "timestamp": "2024-07-06T22:20:11",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T22:20:11] EDR: ALERT Privilege Escalation on 10.0.1.13 \u2014 PrintNightmare \u2014 User 'www-data' escalated to 'root' \u2014 Process: /tmp/.exploit PID=23901",
+    "related_logs": [
+      "[2024-07-06T22:20:11] LINUX_AUDIT: uid=33(www-data) -> uid=0(root) via execve(/tmp/.exploit)",
+      "[2024-07-06T22:20:11] LINUX_AUDIT: Suspicious setuid call from non-privileged process PID=33253",
+      "[2024-07-06T22:20:11] EDR: New root shell spawned from web server process",
+      "[2024-07-06T22:20:11] SYSLOG: sudo: www-data : command not allowed ; TTY=pts/0 ; COMMAND=/bin/bash"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-03",
+      "os": "RHEL 8",
+      "role": "Application Server",
+      "criticality": "high",
+      "running_services": [
+        "apache2",
+        "postgresql"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "cve": "N/A"
+    },
+    "correlated_events": [
+      "[2024-07-06T22:20:11] IDS: Reverse shell detected from 10.0.1.13 to external IP",
+      "[2024-07-06T22:20:11] EDR: Suspicious /etc/shadow read by www-data"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1068",
+    "ground_truth_report_keywords": [
+      "privilege",
+      "escalation",
+      "root",
+      "exploit",
+      "T1068"
+    ]
+  },
+  {
+    "alert_id": "34646593",
+    "alert_type": "Reconnaissance",
+    "source_ip": "203.0.113.67",
+    "destination_ip": "192.168.0.0/16",
+    "timestamp": "2024-07-05T21:15:53",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-05T21:15:53] IDS: SCAN SRC=203.0.113.67 DST=192.168.0.0/16 TYPE=ICMP_SWEEP+SYN_SCAN HOSTS_PROBED=1805 DURATION=65s TOOL=masscan",
+    "related_logs": [
+      "[2024-07-05T21:15:53] FIREWALL: ICMP sweep from 203.0.113.67 \u2014 1567 hosts blocked",
+      "[2024-07-05T21:15:53] IDS: SYN scan on subnet 192.168.1.0/24 from 203.0.113.67",
+      "[2024-07-05T21:15:53] NETFLOW: 203.0.113.67 contacted 174 unique IPs in 60s"
+    ],
+    "asset_info": {
+      "hostname": "dmz-fw-01",
+      "os": "Palo Alto PAN-OS 11.1",
+      "role": "Perimeter Firewall",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 55,
+      "first_seen": "18 hours ago",
+      "country": "SG"
+    },
+    "correlated_events": [
+      "[2024-07-05T21:15:53] IDS: Follow-up targeted scan from 203.0.113.67 on port 443 \u2014 20 min later"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1595",
+    "ground_truth_report_keywords": [
+      "reconnaissance",
+      "scanning",
+      "active",
+      "masscan",
+      "T1595"
+    ]
+  },
+  {
+    "alert_id": "14be7417",
+    "alert_type": "Ransomware",
+    "source_ip": "10.0.1.31",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-06T23:08:39",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T23:08:39] EDR: ALERT Ransomware detected on 10.0.1.31 \u2014 720 files encrypted in 8 min \u2014 Extension: .locked \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-06T23:08:39] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 720 file modifications by process cryptsvc.exe",
+      "[2024-07-06T23:08:39] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-06T23:08:39] SMB: Lateral movement attempt from 10.0.1.31 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-06T23:08:39] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-06T23:08:39] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-01",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "Hive",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-06T23:08:39] EDR: Ransomware IOC hash match \u2014 Hive",
+      "[2024-07-06T23:08:39] AD: Suspicious service account login from 10.0.1.31"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "hive",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  },
+  {
+    "alert_id": "41b64d8c",
+    "alert_type": "Phishing",
+    "source_ip": "203.0.113.62",
+    "destination_ip": "192.168.1.22",
+    "timestamp": "2024-07-07T21:15:44",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T21:15:44] EMAIL_GATEWAY: SUSPICIOUS SRC=203.0.113.62 TO=c.johnson@company.com SUBJECT='Urgent: Password Expiry' URL=login-sharepoint.xyz/login VERDICT=PHISHING SPF=FAIL DKIM=FAIL",
+    "related_logs": [
+      "[2024-07-07T21:15:44] PROXY: c.johnson workstation (192.168.1.22) visited https://login-sharepoint.xyz/login",
+      "[2024-07-07T21:15:44] AAD: Successful login for c.johnson@company.com from IP 203.0.113.62 (IMPOSSIBLE TRAVEL \u2014 last login from IN, now from KP)",
+      "[2024-07-07T21:15:44] EMAIL_GATEWAY: Same phishing URL sent to 11 employees",
+      "[2024-07-07T21:15:44] WINDOWS_EVENT: EventID=4624 Logon \u2014 c.johnson from 203.0.113.62 (MFA bypassed)"
+    ],
+    "asset_info": {
+      "hostname": "laptop-cjohnson",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "user": "c.johnson@company.com",
+      "department": "Sales"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 89,
+      "phishing_domain": "login-sharepoint.xyz",
+      "first_seen": "2 hours ago",
+      "country": "CN"
+    },
+    "correlated_events": [
+      "[2024-07-07T21:15:44] SIEM: 9 users clicked same phishing link in last 30 min"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1566",
+    "ground_truth_report_keywords": [
+      "phishing",
+      "credential",
+      "email",
+      "login",
+      "login-sharepoint",
+      "T1566"
+    ]
+  },
+  {
+    "alert_id": "263664c0",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.20",
+    "destination_ip": "192.168.1.53",
+    "timestamp": "2024-07-06T22:04:48",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-06T22:04:48] SYSLOG: SRC=203.0.113.20 DST=192.168.1.53 PROTO=TCP DST_PORT=22 FAILED_LOGINS=745 DURATION=92s USER_LIST=root,admin,ubuntu,test SERVICE=SSH",
+    "related_logs": [
+      "[2024-07-06T22:04:48] sshd: Failed password for root from 203.0.113.20 port 55574",
+      "[2024-07-06T22:04:48] sshd: Failed password for admin from 203.0.113.20 port 58015",
+      "[2024-07-06T22:04:48] PAM: 745 authentication failures; logname= uid=0 euid=0 tty=ssh",
+      "[2024-07-06T22:04:48] FAIL2BAN: Ban 203.0.113.20 after 745 failures on ssh"
+    ],
+    "asset_info": {
+      "hostname": "bastion-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 93,
+      "known_brute_forcer": true,
+      "country": "VN",
+      "total_reports": 496
+    },
+    "correlated_events": [
+      "[2024-07-06T22:04:48] FIREWALL: Rate limit triggered for 203.0.113.20 on port 22",
+      "[2024-07-06T22:04:48] IDS: SSH brute force signature matched from 203.0.113.20"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "ssh",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "9906f55c",
+    "alert_type": "DDoS",
+    "source_ip": "203.0.113.43",
+    "destination_ip": "172.16.0.16",
+    "timestamp": "2024-07-05T12:16:25",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T12:16:25] FIREWALL: DDOS SRC=203.0.113.43 DST=172.16.0.16 TYPE=SYN Flood PPS=168039 BPS=2.1Gbps DURATION=354s",
+    "related_logs": [
+      "[2024-07-05T12:16:25] FIREWALL: Rate limit exceeded SRC=203.0.113.43 PPS=168039",
+      "[2024-07-05T12:16:25] NETFLOW: Anomalous SYN flood on interface eth0",
+      "[2024-07-05T12:16:25] IDS: ALERT SYN Flood detected \u2014 threshold exceeded",
+      "[2024-07-05T12:16:25] LOAD_BALANCER: Health check FAILED for backend pool web-cluster \u2014 0/5 healthy"
+    ],
+    "asset_info": {
+      "hostname": "lb-01",
+      "os": "F5 BIG-IP",
+      "role": "Load Balancer",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "botnet": "Mirai",
+      "country": "US",
+      "attack_type": "SYN Flood"
+    },
+    "correlated_events": [
+      "[2024-07-05T12:16:25] NOC: Service degradation \u2014 59% packet loss reported",
+      "[2024-07-05T12:16:25] CDN: Origin response time exceeded 30s"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1498",
+    "ground_truth_report_keywords": [
+      "ddos",
+      "flood",
+      "denial",
+      "service",
+      "syn",
+      "T1498"
+    ]
+  },
+  {
+    "alert_id": "a44eecc6",
+    "alert_type": "Reconnaissance",
+    "source_ip": "203.0.113.32",
+    "destination_ip": "192.168.0.0/16",
+    "timestamp": "2024-07-07T16:03:35",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-07T16:03:35] IDS: SCAN SRC=203.0.113.32 DST=192.168.0.0/16 TYPE=ICMP_SWEEP+SYN_SCAN HOSTS_PROBED=1010 DURATION=45s TOOL=masscan",
+    "related_logs": [
+      "[2024-07-07T16:03:35] FIREWALL: ICMP sweep from 203.0.113.32 \u2014 1434 hosts blocked",
+      "[2024-07-07T16:03:35] IDS: SYN scan on subnet 192.168.1.0/24 from 203.0.113.32",
+      "[2024-07-07T16:03:35] NETFLOW: 203.0.113.32 contacted 84 unique IPs in 60s"
+    ],
+    "asset_info": {
+      "hostname": "dmz-fw-01",
+      "os": "Palo Alto PAN-OS 11.1",
+      "role": "Perimeter Firewall",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 69,
+      "first_seen": "43 hours ago",
+      "country": "US"
+    },
+    "correlated_events": [
+      "[2024-07-07T16:03:35] IDS: Follow-up targeted scan from 203.0.113.32 on port 443 \u2014 20 min later"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1595",
+    "ground_truth_report_keywords": [
+      "reconnaissance",
+      "scanning",
+      "active",
+      "masscan",
+      "T1595"
+    ]
+  },
+  {
+    "alert_id": "84ea5ced",
+    "alert_type": "DDoS",
+    "source_ip": "10.0.1.15",
+    "destination_ip": "192.168.1.15",
+    "timestamp": "2024-07-05T18:16:01",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T18:16:01] FIREWALL: SRC=10.0.1.15 DST=192.168.1.15 PROTO=TCP DST_PORT=8080 PPS=50000 BPS=200Mbps DURATION=60s APP=nightly-etl-sync",
+    "related_logs": [
+      "[2024-07-05T18:16:01] CRON: Job 'nightly-etl-sync' started on 10.0.1.15 \u2014 scheduled daily at 02:00 UTC",
+      "[2024-07-05T18:16:01] MONITORING: Service 192.168.1.15:8080 responding normally (HTTP 200, latency 15ms)",
+      "[2024-07-05T18:16:01] APP_LOG: nightly-etl-sync processing 220022 records \u2014 expected runtime: 45min"
+    ],
+    "asset_info": {
+      "hostname": "batch-worker-01",
+      "os": "Ubuntu 22.04",
+      "role": "Batch Processing Server",
+      "criticality": "low",
+      "scheduled_job": true,
+      "job_owner": "data-engineering@company.com"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "batch",
+      "scheduled",
+      "normal",
+      "traffic",
+      "cron"
+    ]
+  },
+  {
+    "alert_id": "61675c76",
+    "alert_type": "Port Scan",
+    "source_ip": "203.0.113.35",
+    "destination_ip": "192.168.1.51",
+    "timestamp": "2024-07-07T15:14:28",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-07T15:14:28] FIREWALL: SRC=203.0.113.35 DST=192.168.1.51 PROTO=TCP FLAGS=SYN PORTS=22,23,80,3306,3389,5432,6379,8080,8443 COUNT=404 DURATION=13s",
+    "related_logs": [
+      "[2024-07-07T15:14:28] FIREWALL: SRC=203.0.113.35 DST=192.168.1.51 PORT=3306 SYN TIMEOUT",
+      "[2024-07-07T15:14:28] FIREWALL: SRC=203.0.113.35 DST=192.168.1.51 PORT=22 SYN TIMEOUT",
+      "[2024-07-07T15:14:28] FIREWALL: SRC=203.0.113.35 DST=192.168.1.51 PORT=80 SYN ACK",
+      "[2024-07-07T15:14:28] FIREWALL: SRC=203.0.113.35 DST=192.168.1.51 PORT=8080 SYN TIMEOUT",
+      "[2024-07-07T15:14:28] IDS: Nmap OS fingerprint detected from 203.0.113.35"
+    ],
+    "asset_info": {
+      "hostname": "web-srv-07",
+      "os": "Ubuntu 22.04",
+      "role": "Web Server",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 81,
+      "known_scanner": true,
+      "country": "IR",
+      "isp": "Unknown VPS Provider"
+    },
+    "correlated_events": [
+      "[2024-07-07T15:14:28] IDS: Port scan from 203.0.113.35 \u2014 409 hosts probed in last hour"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1046",
+    "ground_truth_report_keywords": [
+      "port",
+      "scan",
+      "discovery",
+      "reconnaissance",
+      "T1046",
+      "nmap"
+    ]
+  },
+  {
+    "alert_id": "b1d42350",
+    "alert_type": "Web Attack",
+    "source_ip": "192.168.1.57",
+    "destination_ip": "172.16.0.11",
+    "timestamp": "2024-07-04T13:35:08",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-04T13:35:08] WAF: BLOCK SRC=192.168.1.57 DST=172.16.0.11 URI=/admin RULE=942100 MSG='SQL Injection' DATA=admin' OR 1=1-- TOOL=BurpSuite/2024.1",
+    "related_logs": [
+      "[2024-07-04T13:35:08] WAF: 324 attack attempts from 192.168.1.57 in last hour",
+      "[2024-07-04T13:35:08] IDS: Multiple OWASP signatures triggered from 192.168.1.57",
+      "[2024-07-04T13:35:08] CHANGE_MGMT: CHG73532 \u2014 Authorized pentest by Bishop Fox \u2014 Window: July 1-7 2024",
+      "[2024-07-04T13:35:08] EMAIL: Pentest notification sent to SOC team by CISO on June 30"
+    ],
+    "asset_info": {
+      "hostname": "pentest-laptop-01",
+      "os": "Kali Linux 2024.1",
+      "role": "Pentest Workstation",
+      "criticality": "low",
+      "authorized_pentest": true,
+      "firm": "Bishop Fox"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN",
+      "pentest_authorized": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "pentest",
+      "authorized",
+      "red_team",
+      "bishop"
+    ]
+  },
+  {
+    "alert_id": "0a397f3c",
+    "alert_type": "Phishing",
+    "source_ip": "203.0.113.44",
+    "destination_ip": "10.0.1.49",
+    "timestamp": "2024-07-05T12:07:46",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T12:07:46] EMAIL_GATEWAY: SUSPICIOUS SRC=203.0.113.44 TO=a.patel@company.com SUBJECT='Urgent: Password Expiry' URL=login-office365.tk/login VERDICT=PHISHING SPF=FAIL DKIM=FAIL",
+    "related_logs": [
+      "[2024-07-05T12:07:46] PROXY: a.patel workstation (10.0.1.49) visited https://login-office365.tk/login",
+      "[2024-07-05T12:07:46] AAD: Successful login for a.patel@company.com from IP 203.0.113.44 (IMPOSSIBLE TRAVEL \u2014 last login from IN, now from NG)",
+      "[2024-07-05T12:07:46] EMAIL_GATEWAY: Same phishing URL sent to 44 employees",
+      "[2024-07-05T12:07:46] WINDOWS_EVENT: EventID=4624 Logon \u2014 a.patel from 203.0.113.44 (MFA bypassed)"
+    ],
+    "asset_info": {
+      "hostname": "laptop-apatel",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "user": "a.patel@company.com",
+      "department": "HR"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 85,
+      "phishing_domain": "login-office365.tk",
+      "first_seen": "2 hours ago",
+      "country": "CN"
+    },
+    "correlated_events": [
+      "[2024-07-05T12:07:46] SIEM: 6 users clicked same phishing link in last 30 min"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1566",
+    "ground_truth_report_keywords": [
+      "phishing",
+      "credential",
+      "email",
+      "login",
+      "login-office365",
+      "T1566"
+    ]
+  },
+  {
+    "alert_id": "9b6bd4a7",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.32",
+    "destination_ip": "172.16.0.29",
+    "timestamp": "2024-07-07T13:25:35",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T13:25:35] WAF: BLOCK SRC=203.0.113.32 DST=172.16.0.29 URI=/login.php RULE=942100 MSG='SQL Injection Detected' DATA=username=admin'+OR+'1'='1",
+    "related_logs": [
+      "[2024-07-07T13:25:35] APACHE: POST /login.php 403 from 203.0.113.32 \u2014 blocked by mod_security",
+      "[2024-07-07T13:25:35] WAF: 53 sql injection attempts from 203.0.113.32 in last 10 min",
+      "[2024-07-07T13:25:35] IDS: OWASP CRS Rule 942100 triggered \u2014 SQL Injection",
+      "[2024-07-07T13:25:35] WAF: GeoIP block recommended for 203.0.113.32 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-03",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "PHP/Laravel"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 77,
+      "scanner_tool": "Burp Suite",
+      "country": "KP"
+    },
+    "correlated_events": [
+      "[2024-07-07T13:25:35] WAF: Same source attempted SQLi on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "sqli",
+      "injection",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "734fef0b",
+    "alert_type": "Phishing",
+    "source_ip": "203.0.113.71",
+    "destination_ip": "10.0.1.45",
+    "timestamp": "2024-07-07T21:33:38",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T21:33:38] EMAIL_GATEWAY: SUSPICIOUS SRC=203.0.113.71 TO=m.kumar@company.com SUBJECT='Urgent: Password Expiry' URL=login-microsoft.ml/login VERDICT=PHISHING SPF=FAIL DKIM=FAIL",
+    "related_logs": [
+      "[2024-07-07T21:33:38] PROXY: m.kumar workstation (10.0.1.45) visited https://login-microsoft.ml/login",
+      "[2024-07-07T21:33:38] AAD: Successful login for m.kumar@company.com from IP 203.0.113.71 (IMPOSSIBLE TRAVEL \u2014 last login from IN, now from IR)",
+      "[2024-07-07T21:33:38] EMAIL_GATEWAY: Same phishing URL sent to 24 employees",
+      "[2024-07-07T21:33:38] WINDOWS_EVENT: EventID=4624 Logon \u2014 m.kumar from 203.0.113.71 (MFA bypassed)"
+    ],
+    "asset_info": {
+      "hostname": "laptop-mkumar",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "user": "m.kumar@company.com",
+      "department": "Marketing"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 85,
+      "phishing_domain": "login-microsoft.ml",
+      "first_seen": "2 hours ago",
+      "country": "IR"
+    },
+    "correlated_events": [
+      "[2024-07-07T21:33:38] SIEM: 3 users clicked same phishing link in last 30 min"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1566",
+    "ground_truth_report_keywords": [
+      "phishing",
+      "credential",
+      "email",
+      "login",
+      "login-microsoft",
+      "T1566"
+    ]
+  },
+  {
+    "alert_id": "d66828b6",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.65",
+    "destination_ip": "172.16.0.21",
+    "timestamp": "2024-07-05T15:38:32",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T15:38:32] WAF: BLOCK SRC=203.0.113.65 DST=172.16.0.21 URI=/login.php RULE=942100 MSG='SQL Injection Detected' DATA=username=admin'+OR+'1'='1",
+    "related_logs": [
+      "[2024-07-05T15:38:32] APACHE: POST /login.php 403 from 203.0.113.65 \u2014 blocked by mod_security",
+      "[2024-07-05T15:38:32] WAF: 64 sql injection attempts from 203.0.113.65 in last 10 min",
+      "[2024-07-05T15:38:32] IDS: OWASP CRS Rule 942100 triggered \u2014 SQL Injection",
+      "[2024-07-05T15:38:32] WAF: GeoIP block recommended for 203.0.113.65 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-05",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "PHP/Laravel"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 66,
+      "scanner_tool": "sqlmap",
+      "country": "NG"
+    },
+    "correlated_events": [
+      "[2024-07-05T15:38:32] WAF: Same source attempted SQLi on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "sqli",
+      "injection",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "63007d3b",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.23",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-03T14:47:30",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-03T14:47:30] VPN_GATEWAY: SRC=10.8.0.23 DST=10.0.1.1 FAILED_AUTH=27 DURATION=300s USER=m.kumar@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-03T14:47:30] VPN: Certificate for m.kumar@company.com expired 2 hours ago",
+      "[2024-07-03T14:47:30] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.23",
+      "[2024-07-03T14:47:30] HELPDESK: Ticket #4790 \u2014 'm.kumar VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-03T14:47:30] VPN: m.kumar successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-mkumar",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "f4f871bc",
+    "alert_type": "DDoS",
+    "source_ip": "192.168.1.11",
+    "destination_ip": "10.0.1.44",
+    "timestamp": "2024-07-07T17:31:28",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T17:31:28] FIREWALL: SRC=192.168.1.11 DST=10.0.1.44 PROTO=TCP DST_PORT=8080 PPS=50000 BPS=200Mbps DURATION=60s APP=nightly-etl-sync",
+    "related_logs": [
+      "[2024-07-07T17:31:28] CRON: Job 'nightly-etl-sync' started on 192.168.1.11 \u2014 scheduled daily at 02:00 UTC",
+      "[2024-07-07T17:31:28] MONITORING: Service 10.0.1.44:8080 responding normally (HTTP 200, latency 15ms)",
+      "[2024-07-07T17:31:28] APP_LOG: nightly-etl-sync processing 413543 records \u2014 expected runtime: 45min"
+    ],
+    "asset_info": {
+      "hostname": "batch-worker-01",
+      "os": "Ubuntu 22.04",
+      "role": "Batch Processing Server",
+      "criticality": "low",
+      "scheduled_job": true,
+      "job_owner": "data-engineering@company.com"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "batch",
+      "scheduled",
+      "normal",
+      "traffic",
+      "cron"
+    ]
+  },
+  {
+    "alert_id": "4617c799",
+    "alert_type": "Port Scan",
+    "source_ip": "10.0.1.200",
+    "destination_ip": "10.0.0.0/24",
+    "timestamp": "2024-07-05T22:30:07",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-05T22:30:07] FIREWALL: SRC=10.0.1.200 DST=10.0.0.0/24 PROTO=TCP FLAGS=SYN PORTS=22,80,443,3389,8080 COUNT=240 DURATION=30s AGENT=Nessus/10.6",
+    "related_logs": [
+      "[2024-07-05T22:30:07] CMDB: 10.0.1.200 registered as 'security-scanner-01' (asset_tag: SEC-SCAN-001)",
+      "[2024-07-05T22:30:07] CHANGE_MGMT: CHG18564 \u2014 Authorized vulnerability scan window 08:00-12:00 UTC",
+      "[2024-07-05T22:30:07] NESSUS: Scan policy 'Weekly Internal Compliance' started by user sec-admin@company.com"
+    ],
+    "asset_info": {
+      "hostname": "security-scanner-01",
+      "os": "RHEL 8",
+      "role": "Security Scanner",
+      "criticality": "low",
+      "authorized_scanner": true,
+      "owner": "Security Team"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "authorized",
+      "scanner",
+      "nessus",
+      "internal",
+      "false_positive",
+      "scheduled"
+    ]
+  },
+  {
+    "alert_id": "a0e359bf",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.10",
+    "destination_ip": "172.16.0.26",
+    "timestamp": "2024-07-07T19:46:47",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T19:46:47] WAF: BLOCK SRC=203.0.113.10 DST=172.16.0.26 URI=/login.php RULE=941100 MSG='XSS Detected' DATA=<script>alert(document.cookie)</script>",
+    "related_logs": [
+      "[2024-07-07T19:46:47] APACHE: POST /login.php 403 from 203.0.113.10 \u2014 blocked by mod_security",
+      "[2024-07-07T19:46:47] WAF: 61 xss attempts from 203.0.113.10 in last 10 min",
+      "[2024-07-07T19:46:47] IDS: OWASP CRS Rule 941100 triggered \u2014 XSS",
+      "[2024-07-07T19:46:47] WAF: GeoIP block recommended for 203.0.113.10 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-04",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "PHP/Laravel"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 71,
+      "scanner_tool": "Burp Suite",
+      "country": "NG"
+    },
+    "correlated_events": [
+      "[2024-07-07T19:46:47] WAF: Same source attempted XSS on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "xss",
+      "xss",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "329cc20c",
+    "alert_type": "DDoS",
+    "source_ip": "10.0.1.54",
+    "destination_ip": "192.168.1.12",
+    "timestamp": "2024-07-05T14:42:06",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-05T14:42:06] FIREWALL: SRC=10.0.1.54 DST=192.168.1.12 PROTO=TCP DST_PORT=8080 PPS=50000 BPS=200Mbps DURATION=60s APP=db-backup-job",
+    "related_logs": [
+      "[2024-07-05T14:42:06] CRON: Job 'db-backup-job' started on 10.0.1.54 \u2014 scheduled daily at 02:00 UTC",
+      "[2024-07-05T14:42:06] MONITORING: Service 192.168.1.12:8080 responding normally (HTTP 200, latency 15ms)",
+      "[2024-07-05T14:42:06] APP_LOG: db-backup-job processing 272912 records \u2014 expected runtime: 45min"
+    ],
+    "asset_info": {
+      "hostname": "batch-worker-01",
+      "os": "Ubuntu 22.04",
+      "role": "Batch Processing Server",
+      "criticality": "low",
+      "scheduled_job": true,
+      "job_owner": "data-engineering@company.com"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "batch",
+      "scheduled",
+      "normal",
+      "traffic",
+      "cron"
+    ]
+  },
+  {
+    "alert_id": "d4ddead4",
+    "alert_type": "Data Exfiltration",
+    "source_ip": "192.168.1.45",
+    "destination_ip": "203.0.113.24",
+    "timestamp": "2024-07-07T12:29:44",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T12:29:44] DLP: ALERT SRC=192.168.1.45 DST=203.0.113.24 METHOD=HTTPS Upload DATA_VOLUME=3521MB DURATION=72min CLASSIFICATION=CONFIDENTIAL",
+    "related_logs": [
+      "[2024-07-07T12:29:44] DNS: Anomalous DNS query volume from 192.168.1.45 \u2014 14926 queries/hr to 203.0.113.24 (avg: 50/hr)",
+      "[2024-07-07T12:29:44] PROXY: Large upload 192.168.1.45 -> 203.0.113.24 \u2014 3521MB via HTTPS",
+      "[2024-07-07T12:29:44] EDR: Process rclone.exe detected on 192.168.1.45 \u2014 cloud sync tool (unauthorized)",
+      "[2024-07-07T12:29:44] DLP: 79 files matching PII pattern uploaded"
+    ],
+    "asset_info": {
+      "hostname": "dev-workstation-050",
+      "os": "Windows 11",
+      "role": "Developer Workstation",
+      "criticality": "high",
+      "department": "Engineering"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 60,
+      "hosting_provider": "Dropbox",
+      "country": "US"
+    },
+    "correlated_events": [
+      "[2024-07-07T12:29:44] HR: Employee 192.168.1.45 on performance improvement plan \u2014 insider threat flag"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1048",
+    "ground_truth_report_keywords": [
+      "exfiltration",
+      "data",
+      "upload",
+      "https",
+      "T1048",
+      "dlp"
+    ]
+  },
+  {
+    "alert_id": "b8f49c39",
+    "alert_type": "DDoS",
+    "source_ip": "10.0.1.33",
+    "destination_ip": "192.168.1.34",
+    "timestamp": "2024-07-06T19:52:31",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T19:52:31] FIREWALL: SRC=10.0.1.33 DST=192.168.1.34 PROTO=TCP DST_PORT=8080 PPS=50000 BPS=200Mbps DURATION=60s APP=nightly-etl-sync",
+    "related_logs": [
+      "[2024-07-06T19:52:31] CRON: Job 'nightly-etl-sync' started on 10.0.1.33 \u2014 scheduled daily at 02:00 UTC",
+      "[2024-07-06T19:52:31] MONITORING: Service 192.168.1.34:8080 responding normally (HTTP 200, latency 15ms)",
+      "[2024-07-06T19:52:31] APP_LOG: nightly-etl-sync processing 346420 records \u2014 expected runtime: 45min"
+    ],
+    "asset_info": {
+      "hostname": "batch-worker-01",
+      "os": "Ubuntu 22.04",
+      "role": "Batch Processing Server",
+      "criticality": "low",
+      "scheduled_job": true,
+      "job_owner": "data-engineering@company.com"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "country": "IN"
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "batch",
+      "scheduled",
+      "normal",
+      "traffic",
+      "cron"
+    ]
+  },
+  {
+    "alert_id": "c71d4d42",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.64",
+    "destination_ip": "10.0.1.37",
+    "timestamp": "2024-07-07T21:46:44",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T21:46:44] SYSLOG: SRC=203.0.113.64 DST=10.0.1.37 PROTO=TCP DST_PORT=3389 FAILED_LOGINS=405 DURATION=139s USER_LIST=root,admin,ubuntu,test SERVICE=RDP",
+    "related_logs": [
+      "[2024-07-07T21:46:44] rdpd: Failed password for root from 203.0.113.64 port 53074",
+      "[2024-07-07T21:46:44] rdpd: Failed password for admin from 203.0.113.64 port 52236",
+      "[2024-07-07T21:46:44] PAM: 405 authentication failures; logname= uid=0 euid=0 tty=rdp",
+      "[2024-07-07T21:46:44] FAIL2BAN: Ban 203.0.113.64 after 405 failures on rdp"
+    ],
+    "asset_info": {
+      "hostname": "jump-srv-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 99,
+      "known_brute_forcer": true,
+      "country": "RU",
+      "total_reports": 176
+    },
+    "correlated_events": [
+      "[2024-07-07T21:46:44] FIREWALL: Rate limit triggered for 203.0.113.64 on port 3389",
+      "[2024-07-07T21:46:44] IDS: RDP brute force signature matched from 203.0.113.64"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "rdp",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "5ed4d145",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.45",
+    "destination_ip": "203.0.113.48",
+    "timestamp": "2024-07-03T23:08:16",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-03T23:08:16] PROXY: CONNECT SRC=192.168.1.45 DST=203.0.113.48:443 SNI=cdn-static.top BEACON_INTERVAL=30s USER_AGENT=Mozilla/5.0",
+    "related_logs": [
+      "[2024-07-03T23:08:16] DNS: Query cdn-static.top -> 203.0.113.48 (MALICIOUS \u2014 blocklist match)",
+      "[2024-07-03T23:08:16] PROXY: 192.168.1.45 -> cdn-static.top:443 HTTPS \u2014 15 connections in last hour",
+      "[2024-07-03T23:08:16] EDR: Suspicious process svchost.exe PID=5616 -> outbound HTTPS beacon every 30s",
+      "[2024-07-03T23:08:16] FIREWALL: Allow HTTPS 192.168.1.45 -> 203.0.113.48:443 (matched by default rule)"
+    ],
+    "asset_info": {
+      "hostname": "workstation-155",
+      "os": "Windows 11",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "last_user": "user834"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 95,
+      "c2_server": true,
+      "malware_family": "Emotet",
+      "country": "RO"
+    },
+    "correlated_events": [
+      "[2024-07-03T23:08:16] EDR: 4 other endpoints contacting same C2 domain cdn-static.top"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1071",
+    "ground_truth_report_keywords": [
+      "botnet",
+      "c2",
+      "command",
+      "control",
+      "beacon",
+      "emotet",
+      "T1071"
+    ]
+  },
+  {
+    "alert_id": "9409fb87",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.39",
+    "destination_ip": "203.0.113.22",
+    "timestamp": "2024-07-03T17:13:32",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-03T17:13:32] PROXY: CONNECT SRC=192.168.1.39 DST=203.0.113.22:443 SNI=cdn-api.net BEACON_INTERVAL=60s USER_AGENT=Mozilla/5.0",
+    "related_logs": [
+      "[2024-07-03T17:13:32] DNS: Query cdn-api.net -> 203.0.113.22 (MALICIOUS \u2014 blocklist match)",
+      "[2024-07-03T17:13:32] PROXY: 192.168.1.39 -> cdn-api.net:443 HTTPS \u2014 15 connections in last hour",
+      "[2024-07-03T17:13:32] EDR: Suspicious process svchost.exe PID=5002 -> outbound HTTPS beacon every 60s",
+      "[2024-07-03T17:13:32] FIREWALL: Allow HTTPS 192.168.1.39 -> 203.0.113.22:443 (matched by default rule)"
+    ],
+    "asset_info": {
+      "hostname": "workstation-095",
+      "os": "Windows 10",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "last_user": "user261"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 97,
+      "c2_server": true,
+      "malware_family": "QakBot",
+      "country": "BG"
+    },
+    "correlated_events": [
+      "[2024-07-03T17:13:32] EDR: 2 other endpoints contacting same C2 domain cdn-api.net"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1071",
+    "ground_truth_report_keywords": [
+      "botnet",
+      "c2",
+      "command",
+      "control",
+      "beacon",
+      "qakbot",
+      "T1071"
+    ]
+  },
+  {
+    "alert_id": "5f1610a1",
+    "alert_type": "Botnet C2",
+    "source_ip": "192.168.1.24",
+    "destination_ip": "203.0.113.72",
+    "timestamp": "2024-07-05T23:58:54",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T23:58:54] PROXY: CONNECT SRC=192.168.1.24 DST=203.0.113.72:443 SNI=cdn-sync.top BEACON_INTERVAL=30s USER_AGENT=Mozilla/5.0",
+    "related_logs": [
+      "[2024-07-05T23:58:54] DNS: Query cdn-sync.top -> 203.0.113.72 (MALICIOUS \u2014 blocklist match)",
+      "[2024-07-05T23:58:54] PROXY: 192.168.1.24 -> cdn-sync.top:443 HTTPS \u2014 15 connections in last hour",
+      "[2024-07-05T23:58:54] EDR: Suspicious process svchost.exe PID=1722 -> outbound HTTPS beacon every 30s",
+      "[2024-07-05T23:58:54] FIREWALL: Allow HTTPS 192.168.1.24 -> 203.0.113.72:443 (matched by default rule)"
+    ],
+    "asset_info": {
+      "hostname": "workstation-001",
+      "os": "Windows 10",
+      "role": "Endpoint",
+      "criticality": "medium",
+      "last_user": "user889"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 92,
+      "c2_server": true,
+      "malware_family": "Emotet",
+      "country": "BG"
+    },
+    "correlated_events": [
+      "[2024-07-05T23:58:54] EDR: 3 other endpoints contacting same C2 domain cdn-sync.top"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1071",
+    "ground_truth_report_keywords": [
+      "botnet",
+      "c2",
+      "command",
+      "control",
+      "beacon",
+      "emotet",
+      "T1071"
+    ]
+  },
+  {
+    "alert_id": "5d1452a3",
+    "alert_type": "Brute Force",
+    "source_ip": "10.8.0.25",
+    "destination_ip": "10.0.1.1",
+    "timestamp": "2024-07-04T16:35:09",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T16:35:09] VPN_GATEWAY: SRC=10.8.0.25 DST=10.0.1.1 FAILED_AUTH=21 DURATION=300s USER=a.patel@company.com REASON=certificate_expired CLIENT=GlobalProtect/6.1",
+    "related_logs": [
+      "[2024-07-04T16:35:09] VPN: Certificate for a.patel@company.com expired 2 hours ago",
+      "[2024-07-04T16:35:09] VPN: Auto-reconnect attempts by GlobalProtect client on 10.8.0.25",
+      "[2024-07-04T16:35:09] HELPDESK: Ticket #5887 \u2014 'a.patel VPN cert renewal' \u2014 Status: IN_PROGRESS",
+      "[2024-07-04T16:35:09] VPN: a.patel successfully connected after certificate renewal"
+    ],
+    "asset_info": {
+      "hostname": "laptop-apatel",
+      "os": "macOS 14.2",
+      "role": "Remote Endpoint",
+      "criticality": "low",
+      "vpn_client": "GlobalProtect 6.1"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio Fiber",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "vpn",
+      "certificate",
+      "expired",
+      "reconnect",
+      "auto"
+    ]
+  },
+  {
+    "alert_id": "5682cce4",
+    "alert_type": "Brute Force",
+    "source_ip": "10.0.1.38",
+    "destination_ip": "192.168.1.42",
+    "timestamp": "2024-07-04T23:17:52",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T23:17:52] SYSLOG: SRC=10.0.1.38 DST=192.168.1.42 PROTO=TCP DST_PORT=443 FAILED_LOGINS=6 DURATION=120s USER=a.patel@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-04T23:17:52] AAD: Failed login a.patel@company.com from 10.0.1.38 (wrong password) x5",
+      "[2024-07-04T23:17:52] AAD: Password reset requested by a.patel@company.com",
+      "[2024-07-04T23:17:52] HELPDESK: Ticket #4339 \u2014 'a.patel locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-04T23:17:52] AAD: Successful login a.patel@company.com from 10.0.1.38 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "Jio",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "90259384",
+    "alert_type": "Privilege Escalation",
+    "source_ip": "192.168.1.38",
+    "destination_ip": "192.168.1.38",
+    "timestamp": "2024-07-07T21:30:29",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T21:30:29] EDR: ALERT Privilege Escalation on 192.168.1.38 \u2014 PrintNightmare \u2014 User 'www-data' escalated to 'root' \u2014 Process: /tmp/.exploit PID=48828",
+    "related_logs": [
+      "[2024-07-07T21:30:29] LINUX_AUDIT: uid=33(www-data) -> uid=0(root) via execve(/tmp/.exploit)",
+      "[2024-07-07T21:30:29] LINUX_AUDIT: Suspicious setuid call from non-privileged process PID=27589",
+      "[2024-07-07T21:30:29] EDR: New root shell spawned from web server process",
+      "[2024-07-07T21:30:29] SYSLOG: sudo: www-data : command not allowed ; TTY=pts/0 ; COMMAND=/bin/bash"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-03",
+      "os": "Ubuntu 22.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "running_services": [
+        "apache2",
+        "postgresql"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "cve": "N/A"
+    },
+    "correlated_events": [
+      "[2024-07-07T21:30:29] IDS: Reverse shell detected from 192.168.1.38 to external IP",
+      "[2024-07-07T21:30:29] EDR: Suspicious /etc/shadow read by www-data"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1068",
+    "ground_truth_report_keywords": [
+      "privilege",
+      "escalation",
+      "root",
+      "exploit",
+      "T1068"
+    ]
+  },
+  {
+    "alert_id": "10b5c5f0",
+    "alert_type": "Brute Force",
+    "source_ip": "192.168.1.37",
+    "destination_ip": "192.168.1.36",
+    "timestamp": "2024-07-07T12:49:33",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-07T12:49:33] SYSLOG: SRC=192.168.1.37 DST=192.168.1.36 PROTO=TCP DST_PORT=443 FAILED_LOGINS=12 DURATION=120s USER=s.jones@company.com APP=Office365",
+    "related_logs": [
+      "[2024-07-07T12:49:33] AAD: Failed login s.jones@company.com from 192.168.1.37 (wrong password) x8",
+      "[2024-07-07T12:49:33] AAD: Password reset requested by s.jones@company.com",
+      "[2024-07-07T12:49:33] HELPDESK: Ticket #4608 \u2014 's.jones locked out, password reset requested' \u2014 Status: RESOLVED",
+      "[2024-07-07T12:49:33] AAD: Successful login s.jones@company.com from 192.168.1.37 (after password reset)"
+    ],
+    "asset_info": {
+      "hostname": "ms365-gateway",
+      "os": "Cloud",
+      "role": "SaaS Gateway",
+      "criticality": "low"
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "isp": "ACT Fibernet",
+      "country": "IN",
+      "known_employee_ip": true
+    },
+    "correlated_events": [],
+    "ground_truth_classification": "false_positive",
+    "ground_truth_severity": "low",
+    "ground_truth_technique": "",
+    "ground_truth_report_keywords": [
+      "false_positive",
+      "legitimate",
+      "user",
+      "password",
+      "forgot",
+      "helpdesk"
+    ]
+  },
+  {
+    "alert_id": "b7290cbc",
+    "alert_type": "Web Attack",
+    "source_ip": "203.0.113.48",
+    "destination_ip": "172.16.0.26",
+    "timestamp": "2024-07-05T19:26:20",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-05T19:26:20] WAF: BLOCK SRC=203.0.113.48 DST=172.16.0.26 URI=/login.php RULE=932100 MSG='Command Injection Detected' DATA=;cat /etc/shadow",
+    "related_logs": [
+      "[2024-07-05T19:26:20] APACHE: POST /login.php 403 from 203.0.113.48 \u2014 blocked by mod_security",
+      "[2024-07-05T19:26:20] WAF: 52 command injection attempts from 203.0.113.48 in last 10 min",
+      "[2024-07-05T19:26:20] IDS: OWASP CRS Rule 932100 triggered \u2014 Command Injection",
+      "[2024-07-05T19:26:20] WAF: GeoIP block recommended for 203.0.113.48 (repeated offender)"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-05",
+      "os": "Ubuntu 20.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "framework": "PHP/Laravel"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 62,
+      "scanner_tool": "manual",
+      "country": "NG"
+    },
+    "correlated_events": [
+      "[2024-07-05T19:26:20] WAF: Same source attempted SQLi on /search endpoint"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1190",
+    "ground_truth_report_keywords": [
+      "cmdi",
+      "injection",
+      "web",
+      "exploit",
+      "T1190"
+    ]
+  },
+  {
+    "alert_id": "b4e154bc",
+    "alert_type": "DDoS",
+    "source_ip": "203.0.113.17",
+    "destination_ip": "172.16.0.20",
+    "timestamp": "2024-07-03T09:37:30",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-03T09:37:30] FIREWALL: DDOS SRC=203.0.113.17 DST=172.16.0.20 TYPE=SYN Flood PPS=87455 BPS=2.9Gbps DURATION=161s",
+    "related_logs": [
+      "[2024-07-03T09:37:30] FIREWALL: Rate limit exceeded SRC=203.0.113.17 PPS=87455",
+      "[2024-07-03T09:37:30] NETFLOW: Anomalous SYN flood on interface eth0",
+      "[2024-07-03T09:37:30] IDS: ALERT SYN Flood detected \u2014 threshold exceeded",
+      "[2024-07-03T09:37:30] LOAD_BALANCER: Health check FAILED for backend pool web-cluster \u2014 0/4 healthy"
+    ],
+    "asset_info": {
+      "hostname": "lb-01",
+      "os": "F5 BIG-IP",
+      "role": "Load Balancer",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 100,
+      "botnet": "Mirai",
+      "country": "DE",
+      "attack_type": "SYN Flood"
+    },
+    "correlated_events": [
+      "[2024-07-03T09:37:30] NOC: Service degradation \u2014 34% packet loss reported",
+      "[2024-07-03T09:37:30] CDN: Origin response time exceeded 30s"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1498",
+    "ground_truth_report_keywords": [
+      "ddos",
+      "flood",
+      "denial",
+      "service",
+      "syn",
+      "T1498"
+    ]
+  },
+  {
+    "alert_id": "3d3c03b6",
+    "alert_type": "Privilege Escalation",
+    "source_ip": "10.0.1.45",
+    "destination_ip": "10.0.1.45",
+    "timestamp": "2024-07-07T20:56:17",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-07T20:56:17] EDR: ALERT Privilege Escalation on 10.0.1.45 \u2014 Kernel Exploit (CVE-2024-1086) \u2014 User 'www-data' escalated to 'root' \u2014 Process: /tmp/.exploit PID=43857",
+    "related_logs": [
+      "[2024-07-07T20:56:17] LINUX_AUDIT: uid=33(www-data) -> uid=0(root) via execve(/tmp/.exploit)",
+      "[2024-07-07T20:56:17] LINUX_AUDIT: Suspicious setuid call from non-privileged process PID=22521",
+      "[2024-07-07T20:56:17] EDR: New root shell spawned from web server process",
+      "[2024-07-07T20:56:17] SYSLOG: sudo: www-data : command not allowed ; TTY=pts/0 ; COMMAND=/bin/bash"
+    ],
+    "asset_info": {
+      "hostname": "app-srv-01",
+      "os": "Ubuntu 22.04",
+      "role": "Application Server",
+      "criticality": "high",
+      "running_services": [
+        "apache2",
+        "postgresql"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "cve": "CVE-2024-1086"
+    },
+    "correlated_events": [
+      "[2024-07-07T20:56:17] IDS: Reverse shell detected from 10.0.1.45 to external IP",
+      "[2024-07-07T20:56:17] EDR: Suspicious /etc/shadow read by www-data"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1068",
+    "ground_truth_report_keywords": [
+      "privilege",
+      "escalation",
+      "root",
+      "exploit",
+      "T1068"
+    ]
+  },
+  {
+    "alert_id": "4a78dfe0",
+    "alert_type": "Data Exfiltration",
+    "source_ip": "10.0.1.54",
+    "destination_ip": "203.0.113.38",
+    "timestamp": "2024-07-03T21:41:02",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-03T21:41:02] DLP: ALERT SRC=10.0.1.54 DST=203.0.113.38 METHOD=DNS Tunneling DATA_VOLUME=2525MB DURATION=81min CLASSIFICATION=CONFIDENTIAL",
+    "related_logs": [
+      "[2024-07-03T21:41:02] DNS: Anomalous DNS query volume from 10.0.1.54 \u2014 18749 queries/hr to 203.0.113.38 (avg: 50/hr)",
+      "[2024-07-03T21:41:02] PROXY: Large upload 10.0.1.54 -> 203.0.113.38 \u2014 2525MB via DNS",
+      "[2024-07-03T21:41:02] EDR: Process rclone.exe detected on 10.0.1.54 \u2014 cloud sync tool (unauthorized)",
+      "[2024-07-03T21:41:02] DLP: 55 files matching PII pattern uploaded"
+    ],
+    "asset_info": {
+      "hostname": "dev-workstation-040",
+      "os": "Windows 11",
+      "role": "Developer Workstation",
+      "criticality": "high",
+      "department": "Engineering"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 37,
+      "hosting_provider": "Mega.nz",
+      "country": "NL"
+    },
+    "correlated_events": [
+      "[2024-07-03T21:41:02] HR: Employee 10.0.1.54 on performance improvement plan \u2014 insider threat flag"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1048",
+    "ground_truth_report_keywords": [
+      "exfiltration",
+      "data",
+      "upload",
+      "dns",
+      "T1048",
+      "dlp"
+    ]
+  },
+  {
+    "alert_id": "342a2ccf",
+    "alert_type": "Ransomware",
+    "source_ip": "192.168.1.42",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-06T11:55:29",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T11:55:29] EDR: ALERT Ransomware detected on 192.168.1.42 \u2014 911 files encrypted in 6 min \u2014 Extension: .enc \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-06T11:55:29] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 911 file modifications by process cryptsvc.exe",
+      "[2024-07-06T11:55:29] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-06T11:55:29] SMB: Lateral movement attempt from 192.168.1.42 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-06T11:55:29] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-06T11:55:29] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-02",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "BlackCat/ALPHV",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-06T11:55:29] EDR: Ransomware IOC hash match \u2014 BlackCat/ALPHV",
+      "[2024-07-06T11:55:29] AD: Suspicious service account login from 192.168.1.42"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "blackcat",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  },
+  {
+    "alert_id": "c0f14418",
+    "alert_type": "Reconnaissance",
+    "source_ip": "203.0.113.66",
+    "destination_ip": "192.168.0.0/16",
+    "timestamp": "2024-07-07T22:46:57",
+    "severity_hint": "medium",
+    "raw_log": "[2024-07-07T22:46:57] IDS: SCAN SRC=203.0.113.66 DST=192.168.0.0/16 TYPE=ICMP_SWEEP+SYN_SCAN HOSTS_PROBED=1533 DURATION=84s TOOL=masscan",
+    "related_logs": [
+      "[2024-07-07T22:46:57] FIREWALL: ICMP sweep from 203.0.113.66 \u2014 1622 hosts blocked",
+      "[2024-07-07T22:46:57] IDS: SYN scan on subnet 192.168.1.0/24 from 203.0.113.66",
+      "[2024-07-07T22:46:57] NETFLOW: 203.0.113.66 contacted 164 unique IPs in 60s"
+    ],
+    "asset_info": {
+      "hostname": "dmz-fw-01",
+      "os": "Palo Alto PAN-OS 11.1",
+      "role": "Perimeter Firewall",
+      "criticality": "high"
+    },
+    "threat_intel": {
+      "ip_reputation": "suspicious",
+      "abuse_confidence": 50,
+      "first_seen": "48 hours ago",
+      "country": "SG"
+    },
+    "correlated_events": [
+      "[2024-07-07T22:46:57] IDS: Follow-up targeted scan from 203.0.113.66 on port 443 \u2014 20 min later"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "medium",
+    "ground_truth_technique": "T1595",
+    "ground_truth_report_keywords": [
+      "reconnaissance",
+      "scanning",
+      "active",
+      "masscan",
+      "T1595"
+    ]
+  },
+  {
+    "alert_id": "5ad54152",
+    "alert_type": "Brute Force",
+    "source_ip": "203.0.113.43",
+    "destination_ip": "192.168.1.24",
+    "timestamp": "2024-07-04T17:58:06",
+    "severity_hint": "high",
+    "raw_log": "[2024-07-04T17:58:06] SYSLOG: SRC=203.0.113.43 DST=192.168.1.24 PROTO=TCP DST_PORT=3389 FAILED_LOGINS=505 DURATION=189s USER_LIST=root,admin,ubuntu,test SERVICE=RDP",
+    "related_logs": [
+      "[2024-07-04T17:58:06] rdpd: Failed password for root from 203.0.113.43 port 59954",
+      "[2024-07-04T17:58:06] rdpd: Failed password for admin from 203.0.113.43 port 46517",
+      "[2024-07-04T17:58:06] PAM: 505 authentication failures; logname= uid=0 euid=0 tty=rdp",
+      "[2024-07-04T17:58:06] FAIL2BAN: Ban 203.0.113.43 after 505 failures on rdp"
+    ],
+    "asset_info": {
+      "hostname": "bastion-01",
+      "os": "CentOS 7",
+      "role": "Bastion Host",
+      "criticality": "critical"
+    },
+    "threat_intel": {
+      "ip_reputation": "malicious",
+      "abuse_confidence": 96,
+      "known_brute_forcer": true,
+      "country": "CN",
+      "total_reports": 326
+    },
+    "correlated_events": [
+      "[2024-07-04T17:58:06] FIREWALL: Rate limit triggered for 203.0.113.43 on port 3389",
+      "[2024-07-04T17:58:06] IDS: RDP brute force signature matched from 203.0.113.43"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "high",
+    "ground_truth_technique": "T1110",
+    "ground_truth_report_keywords": [
+      "brute",
+      "force",
+      "rdp",
+      "credential",
+      "T1110",
+      "failed",
+      "login"
+    ]
+  },
+  {
+    "alert_id": "c1b71385",
+    "alert_type": "Ransomware",
+    "source_ip": "192.168.1.29",
+    "destination_ip": "10.0.0.0/8",
+    "timestamp": "2024-07-06T15:03:13",
+    "severity_hint": "critical",
+    "raw_log": "[2024-07-06T15:03:13] EDR: ALERT Ransomware detected on 192.168.1.29 \u2014 3690 files encrypted in 14 min \u2014 Extension: .locked \u2014 Ransom note: README_RESTORE.txt",
+    "related_logs": [
+      "[2024-07-06T15:03:13] WINDOWS_EVENT: EventID=4663 ObjectAccess \u2014 3690 file modifications by process cryptsvc.exe",
+      "[2024-07-06T15:03:13] EDR: Process tree: explorer.exe \u2192 cmd.exe \u2192 cryptsvc.exe (unsigned, packed)",
+      "[2024-07-06T15:03:13] SMB: Lateral movement attempt from 192.168.1.29 to 10.0.1.0/24 via SMBv3",
+      "[2024-07-06T15:03:13] VSHADOW: Volume shadow copies deleted \u2014 vssadmin.exe delete shadows /all /quiet",
+      "[2024-07-06T15:03:13] WINDOWS_EVENT: EventID=1102 Security log cleared by SYSTEM"
+    ],
+    "asset_info": {
+      "hostname": "fileserver-03",
+      "os": "Windows Server 2019",
+      "role": "File Server",
+      "criticality": "critical",
+      "shares": [
+        "\\\\fileserver\\finance",
+        "\\\\fileserver\\hr"
+      ]
+    },
+    "threat_intel": {
+      "ip_reputation": "clean",
+      "abuse_confidence": 0,
+      "internal_asset": true,
+      "malware_family": "REvil",
+      "note": "Internal IP \u2014 check for lateral movement"
+    },
+    "correlated_events": [
+      "[2024-07-06T15:03:13] EDR: Ransomware IOC hash match \u2014 REvil",
+      "[2024-07-06T15:03:13] AD: Suspicious service account login from 192.168.1.29"
+    ],
+    "ground_truth_classification": "true_positive",
+    "ground_truth_severity": "critical",
+    "ground_truth_technique": "T1486",
+    "ground_truth_report_keywords": [
+      "ransomware",
+      "revil",
+      "encrypted",
+      "files",
+      "ransom",
+      "T1486"
+    ]
+  }
+]
